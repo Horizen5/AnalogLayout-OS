@@ -36,6 +36,7 @@
 | 01-09 | `.cdslck` 锁机制、多用户访问、失效锁处理 | `06_data_save_lock` | ⬜ todo |
 | 01-10 | **坐标体系：Origin / DBU / Snap Grid / Manufacturing Grid** | `07_grid_and_coordinates` | 🟡 draft → [grid_fundamentals.md](01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md) |
 | 01-11 | Off-Grid 检查与坐标对齐方法 | `07_grid_and_coordinates` | 🟡 draft → 同文件 §7 |
+| 01-12 | **LSW 图层列表：Shift + 左键与 Layer Display / Mapping / Definition 的分界** | `01_shortcuts_mouse` | 🟡 draft（Shift 语义未复现 → Q-059）→ [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
 
 ---
 
@@ -82,6 +83,9 @@
 | 04-09 | 器件隔离与噪声分区（模拟/数字/射频） | `03_isolation` | ⬜ todo |
 | 04-10 | 寄生控制：走线长度、层选择、屏蔽 | `04_parasitics` | ⬜ todo |
 | 04-11 | 模块布局与 TOP Floorplan | `05_floorplan` | ⬜ todo |
+| 04-12 | **MOS 电容的 Nwell 电位隔离**（不同电位 Nwell 不得合并） | `03_isolation` | 🟡 draft → [nwell_potential_isolation.md](04_Layout_Optimization/03_isolation/nwell_potential_isolation.md) |
+| 04-13 | **不同电位的 DIFF**（DIFF/OD/Active、Implant、Well、STI 概念分界） | `03_isolation` | 🟡 draft → [diffusion_potential_isolation.md](04_Layout_Optimization/03_isolation/diffusion_potential_isolation.md) |
+| 04-14 | **电阻 Segment 与 Connection**（串并联等效、dummy 接法） | `01_devices` | 🟡 draft（PCell 语义未测 → Q-060）→ [resistor_segment_connection.md](04_Layout_Optimization/01_devices/resistor_segment_connection.md) |
 
 ---
 
@@ -99,6 +103,7 @@
 | 05-08 | 拥塞识别与处理 | `06_pin_access` | ⬜ todo |
 | 05-09 | 走线寄生 R/C 的估算与控制 | `01_basic` | ⬜ todo |
 | 05-10 | TOP 级布线与模块间接口 | `07_top_routing` | ⬜ todo |
+| 05-11 | **Fly Pin 自动放置**（Pin Placement / `_vfpPlacePin` / flight line） | `06_pin_access` | 🟡 draft → [fly_pin_placement.md](05_Routing_System/06_pin_access/fly_pin_placement.md) |
 
 ---
 

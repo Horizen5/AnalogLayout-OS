@@ -72,7 +72,10 @@
 | Guard Ring | — | 保护环 | 环绕器件的衬底/阱接触环，收集载流子、隔离噪声 |
 | Well Tap | — | 阱接触 | 给阱提供电位的接触，防止闩锁 |
 | Deep N-Well | DNW | 深 N 阱 | 形成隔离岛，阻断衬底噪声耦合 |
-| Active / Diffusion | AA / OD | 有源区 | 形成源漏的区域 |
+| Active / Diffusion | AA / OD | 有源区 | 形成源漏的区域；**同一块连续硅 = 一个电学节点** |
+| Shallow Trench Isolation | STI | 浅槽隔离 | 挖槽把有源区切成互相绝缘的岛；**只切硅，不切阱** |
+| Segment | seg | 段 | 电阻体在版图上折成的段数（几何参数） |
+| Connection | — | 段间连接 | 电阻各段之间串/并的连接方式（拓扑参数），与实例级 `m` 不同 |
 | Poly | PO | 多晶硅 | 栅极材料 |
 | Contact | CO | 接触孔 | 有源区/多晶到金属层的连接 |
 | Via | — | 通孔 | 金属层之间的连接 |
@@ -128,6 +131,8 @@
 | Select By Layer | — | 按层选择 | 一次选中某层的全部对象 |
 | (De)Select Under Cursor | — | 光标下选择 | 右键菜单，列出叠在同一位置的所有对象供挑选 |
 | Bindkey | — | 键位绑定 | 通过 `hiSetBindKey` 等定义，可被 `.cdsinit` 覆盖 |
+| Flight Line | — | 飞行线 / 飞线 | pin 与端子"逻辑同 net、物理未连"的可视指示；**由 connectivity 驱动，不是几何**；仅 XL/GXL 可见 |
+| Pin Figure | — | pin 图元 | pin 的实际几何（某 layer/purpose 上的 shape + label）；Pin Placement 摆的是图元，不是 net |
 | Net Tracer | — | 网络追踪 | 高亮一条 net 上所有连接对象 |
 | XL Probe | — | 跨视图探针 | 原理图与版图互相高亮对应节点 |
 
@@ -172,3 +177,7 @@
 | **PAD vs PIN** | PAD 是物理焊盘（封装接口，真实金属）；PIN 是电路端口（连接性概念，LVS 用） |
 | **Scribe Lane vs Die 内部** | 前者切割后消失、不属于任何 die；后者才是可交付的芯片区域 |
 | **TOP DRC 通过 vs 可签核** | TOP 级检查项（跨模块间距、天线、密度、seal ring 结构）不在模块级 deck 里，模块全过不代表 TOP 可签 |
+| **有源区隔离 vs 阱隔离** | 有源区靠 **STI + 间距** 断开；阱**不靠 STI**，靠阱间距或深 N 阱。把"硅能隔开"套到"阱也能隔开"，是隔离类错误的头号来源 |
+| **Layer Display vs Layer Mapping vs Technology Definition** | 显示=看不看得见（不改数据）；映射=导出时的层号对照（改错=流片错层）；定义=techfile（改错=全库基线变化）。只有后两者影响流片 |
+| **电阻 Segment（串）vs 实例 m（并）** | Segment 折叠段数，是否改阻值取决于 PCell 语义；`m` 是实例级并联，阻值直接按 1/m 变化。两者不能互相替代 |
+| **引脚摆放 vs 建立连接** | Pin Placement 只把已有 pin 图元摆到位置；flight line 消失才算电气连通。摆放成功 ≠ 连上 |
