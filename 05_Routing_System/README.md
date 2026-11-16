@@ -52,6 +52,14 @@
 | `06_pin_access` | pin 位置规划、拥塞 |
 | `07_top_routing` | TOP 级、模块接口 |
 
+## 已建条目
+
+完整清单见 [INDEX.md](../INDEX.md#05_routing_system--布线体系)。已建：
+
+- 🟡 [Fly Pin 自动放置（Pin Placement / `_vfpPlacePin` / flight line）](06_pin_access/fly_pin_placement.md)
+
+> 该篇记的是"pin 摆上去 ≠ 连上了"：flight line 由连通性驱动，只有画出真实金属才消失。
+
 ## 与其他模块的边界
 
 - 电源网络的**电流能力/EM/IR** → 06；本模块只讲"怎么走"
