@@ -154,7 +154,7 @@
 | 09-03 | Techfile：格点、层定义、规则参数 | `03_techfile` | ⬜ todo |
 | 09-04 | PCell 与 CDF 参数体系 | `04_pcell_cdf` | ⬜ todo |
 | 09-05 | 工艺设计规则的组织方式 | `05_rules` | ⬜ todo |
-| 09-06 | 不同 PDK（180nm vs 海力士 2 层铝）的差异清单 | `06_porting` | ⬜ todo |
+| 09-06 | 不同 PDK（180nm vs 二层铝）的差异清单 | `06_porting` | ⬜ todo |
 | 09-07 | 跨工艺迁移检查表 | `06_porting` | ⬜ todo |
 
 ---
@@ -195,6 +195,26 @@
 | 12-05 | T-005 层次化编辑（进/出子 cell） | 改子模块总要开关窗口 | 中 | 🔴 未开始 |
 | 12-06 | T-006 批量改属性 | 一根根按 q 改 | 中 | 🔴 未开始 |
 | 12-07 | T-007 标尺管理 | 标尺一堆，分不清哪个是哪个 | 低 | 🔴 未开始 |
+
+---
+
+## 13_TOP_Integration · 芯片级集成
+
+> 管"模块之外、芯片之内"的那一圈：die 边界、pad、ESD、seal ring、封装接口、TOP 电源域。
+> **本模块只给框架与判据，不给数值**——所有宽度/间距都依赖 PDK 与封装（见 OPEN_QUESTIONS §七）。
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 13-00 | [模块说明与条目规划](13_TOP_Integration/README.md) | — | ✅ |
+| 13-01 | [**芯片空间层级与边界次序**](13_TOP_Integration/01_die_boundary/space_hierarchy.md)（Die Boundary / Seal Ring / PAD Ring / Scribe Lane） | `01_die_boundary` | 🟡 draft |
+| 13-02 | PAD Placement 与 PAD Ring 规划 | `02_pad_placement` | ⬜ todo（Q-050 / Q-054） |
+| 13-03 | ESD 保护结构与版图约束 | `03_esd` | ⬜ todo（Q-051） |
+| 13-04 | Seal Ring | `04_seal_ring` | ⬜ todo（Q-052） |
+| 13-05 | Scribe Lane | `05_scribe_lane` | ⬜ todo（Q-053） |
+| 13-06 | Package / Bonding Interface | `06_package_bonding` | ⬜ todo（Q-054） |
+| 13-07 | TOP 电源域与地网络 | `07_power_domain` | ⬜ todo（Q-055） |
+| 13-08 | TOP Signoff | `08_top_signoff` | ⬜ todo（Q-056） |
+| 13-09 | 跨模块接口定义（pin 位置 / 层 / 宽度 / 屏蔽） | `07_power_domain` | ⬜ todo |
 
 ---
 

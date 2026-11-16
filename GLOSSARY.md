@@ -133,7 +133,30 @@
 
 ---
 
-## H. 常见混淆对（重点）
+## H. TOP 集成与封装（13 模块）
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Die Boundary | — | 芯片边界 | 切割后芯片的物理边缘；TOP 面积规划的起点 |
+| Scribe Lane / Scribe Line | — | 划片道 | die 之间的切割通道，切割后消失，**不属于任何 die**，不得放功能电路 |
+| Seal Ring | — | 密封环 | 紧贴 die 边界内侧的闭合环，阻挡切割微裂纹与湿气侵入；**必须闭合**，断口处理依 PDK |
+| PAD | — | 焊盘 | 芯片与封装的电学 / 机械接口落点；位置由封装 pinout 决定 |
+| PAD Ring | — | 焊盘环 | 沿 die 周边布置的一圈 PAD |
+| Bond Pad | — | 打线焊盘 | 供 wire bonding 使用的 PAD |
+| Wire Bonding | WB | 引线键合 | 用金属线把 die 焊盘连到封装引脚 |
+| Bond Wire / Wire Arc | — | 键合线 / 线弧 | 连接 die 与封装的金属细线及其拱形路径 |
+| Flip Chip / Bump | — | 倒装 / 凸点 | 面阵互连方式，替代周边打线 |
+| ESD | — | 静电放电 | 静电荷经引脚泄放造成的器件损伤；每个对外 I/O 都需要保护通路 |
+| ESD Device | — | ESD 保护器件 | 提供低阻泄放路径的器件，类型与规则依 PDK |
+| Power Domain | — | 电源域 | 一组共享同一电源 / 地网络的电路 |
+| Ground Bounce | — | 地弹 | 大电流瞬变在地阻抗上产生的电位波动 |
+| Test Key / PCM | — | 测试键 / 工艺监控结构 | 放在 scribe lane 中用于工艺监控，不参与功能 |
+| Lead Frame | — | 引线框架 | 封装内部引脚框架 |
+| Bond Diagram | — | 键合图 | 描述 die 焊盘与封装引脚连接关系的图 |
+
+---
+
+## I. 常见混淆对（重点）
 
 | 容易混 | 区别 |
 |---|---|
@@ -142,5 +165,10 @@
 | DRC 通过 vs 合规 | DRC 只检查 rule deck 里写了的规则；格点、密度等可能另跑 |
 | Move vs Stretch | Move 整体平移；Stretch 只动选中边/点，会改变几何 |
 | LVS 通过 vs 功能正确 | LVS 只保证连接与参数一致，不保证匹配、寄生、对称 |
+| **W/L 相同 vs 电学等效** | W/L 只覆盖沟道尺寸；寄生电容、栅电阻、应力/邻近效应、匹配关系都会改变行为。**LVS 干净 ≠ 电学等价** |
 | Finger vs Multiplier | 前者拆栅、共源漏；后者整体并联，版图排布不同 |
 | MX vs R180 | 单轴镜像 ≠ 旋转 180°，组合后结果不同 |
+| **Seal Ring vs Guard Ring** | Seal ring 在 die 边界，防切割微裂纹与湿气；guard ring 在器件周围，收载流子、做噪声隔离。作用与位置都不同 |
+| **PAD vs PIN** | PAD 是物理焊盘（封装接口，真实金属）；PIN 是电路端口（连接性概念，LVS 用） |
+| **Scribe Lane vs Die 内部** | 前者切割后消失、不属于任何 die；后者才是可交付的芯片区域 |
+| **TOP DRC 通过 vs 可签核** | TOP 级检查项（跨模块间距、天线、密度、seal ring 结构）不在模块级 deck 里，模块全过不代表 TOP 可签 |
