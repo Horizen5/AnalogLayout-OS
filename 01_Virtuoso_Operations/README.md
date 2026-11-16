@@ -29,6 +29,7 @@
 完整清单见 [INDEX.md](../INDEX.md#01_virtuoso_operations--操作体系)。已建：
 
 - 🟡 [坐标与格点体系](07_grid_and_coordinates/grid_fundamentals.md)
+- 🟡 [LSW 图层列表：Shift + 左键与三个"层"概念的分界](01_shortcuts_mouse/lsw_layer_panel_shift_click.md)
 
 当前效率痛点（尚未成文，先在 Backlog 立项）：
 
