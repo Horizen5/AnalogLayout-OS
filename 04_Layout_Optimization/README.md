@@ -65,6 +65,16 @@
 | `04_parasitics` | 寄生来源、控制手段、后仿对应 |
 | `05_floorplan` | 模块布局、TOP floorplan |
 
+## 已建条目
+
+完整清单见 [INDEX.md](../INDEX.md#04_layout_optimization--布局优化)。已建：
+
+- 🟡 [电阻 Segment 与 Connection：串并联等效与 dummy 接法](01_devices/resistor_segment_connection.md)
+- 🟡 [MOS 电容的 Nwell 电位隔离](03_isolation/nwell_potential_isolation.md)
+- 🟡 [不同电位的 DIFF：DIFF/OD/Active、Implant、Well、STI 的概念分界](03_isolation/diffusion_potential_isolation.md)
+
+> 后两篇要成对读：**有源区靠 STI 分隔，阱不靠 STI**。把两者的判据混用，是隔离类错误的头号来源。
+
 ## 与其他模块的边界
 
 - 布线细节（等长、层切换、via）→ 05
