@@ -1,7 +1,16 @@
 # 坐标与格点体系（Origin / DBU / Snap Grid / Manufacturing Grid）
 
-> 状态：🟡 draft ｜ 最后验证：2026-11-16 ｜ 环境：Virtuoso Layout XL（版本待补）/ 180nm（PDK 待补）
-> 关联：[CASE-001](../../cases/CASE-001_mos_instance_grid.md)｜[CASE-002](../../cases/CASE-002_gate_single_side_extension.md)
+> 状态：🟡 draft
+
+| 项 | 内容 |
+|---|---|
+| 适用工具版本 | ⚠️ 待确认 → Q-001（Virtuoso Layout XL，版本号未记录） |
+| 适用 PDK | 概念定义与 PDK 无关；具体数值 🔶 依赖 PDK → Q-010 / Q-011 |
+| 证据来源 | 概念部分为通用原理（E3）；0.005 μm 编辑格点为本项目实测（E1）；DBU 与 mfg grid 实际值尚未取得 PDK 文档 |
+| 证据等级 | E1（格点观察）／ E3（概念定义）／ E5（项目具体值，未验证） |
+| 验证日期 | 2026-11-16（仅验证概念与坐标读法，数值未验证） |
+| 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)、[CASE-002](../../cases/CASE-002_gate_single_side_extension.md) |
+| 修改记录 | 2026-11-16 · 补充"实例整体平移对内部关系与外部关系的区别" · 原文只说明内部关系不变，遗漏了外部耦合会随 δ 一起改变<br>2026-11-16 · 迁移到新元信息格式 |
 
 ## 1. 名称
 坐标与格点体系
@@ -29,6 +38,12 @@ techfile 里定义 `userUnit`（如 1 μm 对应多少 DBU）。业界常见 1 D
 ```
 
 master（PCell 展开结果）内部形状是相对坐标；实例只有原点和变换。因此**实例原点 off-grid 会让整组几何整体平移**，而形状间相对关系不变。
+
+> ⚠️ 注意区分两个"关系"：
+> - **实例内部关系**（形状↔形状）：整体平移下**不变**
+> - **实例与外部的关系**（相邻器件间距、共用源漏、guard ring、上层覆盖、pin 对位）：整体平移下**全部改变同一个 δ**
+>
+> 所以"整体平移是安全的"只在被移动对象与其周边没有强耦合时成立。判定与处置见 [CASE-001](../../cases/CASE-001_mos_instance_grid.md) §3.1 / Step 5。
 
 ## 5. 为什么需要
 
@@ -95,7 +110,7 @@ foreach( inst cv~>instances
 | 项 | 差异点 | 标注 |
 |---|---|---|
 | DBU 值 | 常见 1nm，但也可能 5nm/10nm | 🔶 依赖 PDK（Q-010） |
-| mfg grid 值 | 180nm 与海力士 2 层铝工艺不同 | 🔶 依赖 PDK（Q-011） |
+| mfg grid 值 | 180nm 与二层铝工艺不同 | 🔶 依赖 PDK（Q-011） |
 | deck 是否查 grid | 各 foundry 不一致 | 🔶 依赖 PDK（Q-013） |
 | 是否强制 on-grid 交付 | 公司规范可能比 foundry 更严 | 🟣 依赖公司流程（Q-030） |
 | 菜单路径 | 随 IC6.1.8 / ICADVM18.1 变化 | 🔷 依赖工具版本（Q-001） |
