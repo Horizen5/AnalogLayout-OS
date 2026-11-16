@@ -30,6 +30,11 @@
 
 - 🟡 [坐标与格点体系](07_grid_and_coordinates/grid_fundamentals.md)
 
+当前效率痛点（尚未成文，先在 Backlog 立项）：
+
+- [T-001 多个对象一起选、一起切](../12_Learning_Backlog/items/T-001_batch_select_and_chop.md) → 对应 01-02 / chop line mode
+- [T-002 Shift+S / 搜索怎么用](../12_Learning_Backlog/items/T-002_search_binding.md) → 对应 01-01
+
 ## 子目录说明
 
 | 目录 | 放什么 |

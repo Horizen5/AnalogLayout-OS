@@ -22,9 +22,10 @@
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
-| 01-01 | 快捷键与鼠标操作总表 | `01_shortcuts_mouse` | ⬜ todo |
-| 01-02 | 选择机制：点选 / 框选 / 层次选择 / 选择过滤器 | `02_selection_edit` | ⬜ todo |
+| 01-01 | 快捷键与鼠标操作总表 | `01_shortcuts_mouse` | ⬜ todo（痛点见 [T-002](12_Learning_Backlog/items/T-002_search_binding.md)） |
+| 01-02 | 选择机制：点选 / 框选 / 层次选择 / 选择过滤器 | `02_selection_edit` | ⬜ todo（痛点见 [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)） |
 | 01-03 | Move / Stretch / Partial Select 的区别与误用 | `02_selection_edit` | ⬜ todo |
+| 01-03b | chop 命令：wire mode / line mode，一次切断多根 | `02_selection_edit` | ⬜ todo（见 [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)） |
 | 01-04 | 窗口与视图管理、缩放层级、多层编辑 | `03_window_management` | ⬜ todo |
 | 01-05 | Library / Cell / View 三层结构与命名 | `04_library_cell_view` | ⬜ todo |
 | 01-06 | PCell / CDF / Instance Transform（R0-R270 / MX / MY） | `05_pcell_cdf_instance` | ⬜ todo |
@@ -169,6 +170,31 @@
 | 10-05 | SKILL 代码库 | `05_skill_library` | ⬜ todo |
 | 10-06 | DRC / LVS 错误案例库 | `06_drc_lvs_cases` | ⬜ todo |
 | 10-07 | 工艺规则索引（把 rule deck 变成可查表） | `06_drc_lvs_cases` | ⬜ todo |
+
+---
+
+## 11_Project_Logs · 项目实战日志
+
+| # | 条目 | 内容 | 状态 |
+|---|---|---|---|
+| 11-00 | [模块说明](11_Project_Logs/README.md) | 三种记录的分工、记录纪律 | ✅ |
+| 11-01 | [项目卡 / 日志 / 复盘模板](11_Project_Logs/_TEMPLATE/PROJECT.md) | 复制即用 | ✅ |
+| 11-02 | [PROJ-001 · 180nm 模拟模块](11_Project_Logs/PROJ-001_180nm_analog/PROJECT.md) | 当前项目，进行中 | 🟡 |
+
+---
+
+## 12_Learning_Backlog · 待了解清单
+
+| # | 条目 | 痛点 | 优先级 | 状态 |
+|---|---|---|---|---|
+| 12-00 | [模块说明](12_Learning_Backlog/README.md) | 与 OPEN_QUESTIONS 的区别、结案标准 | — | ✅ |
+| 12-01 | [T-001 多个对象一起选、一起切](12_Learning_Backlog/items/T-001_batch_select_and_chop.md) | 逐根 shift 点选，切 10 根要点 20 次 | 高 | 🟡 在试 |
+| 12-02 | [T-002 Shift+S / 搜索怎么用](12_Learning_Backlog/items/T-002_search_binding.md) | 按了没反应，不知道能搜什么 | 高 | 🔴 未开始 |
+| 12-03 | T-003 选择过滤器（只选某层） | 框选总误选相邻层 | 中 | 🔴 未开始 |
+| 12-04 | T-004 坐标精确输入与相对移动 | 靠鼠标拖，位置总差一点 | 中 | 🔴 未开始 |
+| 12-05 | T-005 层次化编辑（进/出子 cell） | 改子模块总要开关窗口 | 中 | 🔴 未开始 |
+| 12-06 | T-006 批量改属性 | 一根根按 q 改 | 中 | 🔴 未开始 |
+| 12-07 | T-007 标尺管理 | 标尺一堆，分不清哪个是哪个 | 低 | 🔴 未开始 |
 
 ---
 
