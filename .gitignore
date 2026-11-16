@@ -7,6 +7,34 @@ Thumbs.db
 .idea/
 .vscode/
 
+# ===== PDK / 工艺原始文件：禁止入库（见 README §10 脱敏红线）=====
+# 说明：以下后缀命中即拦截，但**不要依赖它**——入库前仍需人工确认。
+# techfile / 显示资源
+*.tf
+*.drf
+*.tech
+# layer map / 层映射
+*.layermap
+*.map
+# 物理验证 rule deck（Calibre / Assura / Hercules 常见后缀）
+*.rul
+*.rules
+*.drc
+*.lvs
+*.rcx
+*.ant
+*.cal
+*.svrf
+# 寄生 / 器件模型
+*.ict
+*.itf
+*.pm
+*.scs
+# 完整 PDK 目录（若被整体拷入）
+pdk/
+PDK/
+tech/
+
 # Cadence / EDA 生成物（如需保存请显式添加）
 *.cdslck
 *.log
