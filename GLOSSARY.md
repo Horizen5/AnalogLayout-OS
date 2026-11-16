@@ -1,0 +1,129 @@
+# GLOSSARY · 中英文术语表
+
+> 用途：统一全库用词，避免同一概念多种写法；同时供 AI 检索时做同义词扩展。
+> 规则：**英文术语 + 中文惯用译名 + 一句话解释 + 易混淆项**。译名以业界习惯为准，不强行直译。
+
+---
+
+## A. 工具与平台
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Virtuoso Layout Suite | VLS | Virtuoso 版图套件 | Cadence 版图编辑环境总称，分 L / XL / GXL 等级 |
+| Layout L | — | 基础版图编辑器 | 无原理图联动，纯几何编辑 |
+| Layout XL | — | 扩展版图编辑器 | 与原理图连通性联动（connectivity-driven），本项目主用 |
+| Layout GXL | — | 高级版图编辑器 | 面向大规模 / 约束驱动 |
+| Virtuoso Floorplanner | VFP | 版图规划器 | 独立产品，提供 pin 规划、飞 pin、P&R boundary 等 |
+| Design Framework II | DFII | 设计框架 | Virtuoso 底层数据框架，DBU 等概念来自此 |
+| Command Interpreter Window | CIW | 命令解释窗口 | 启动后的主窗口，SKILL 命令在此输入 |
+| Library Manager | — | 库管理器 | 管理 library/cell/view 的图形入口 |
+| Analog Design Environment | ADE | 模拟设计环境 | 仿真设置与结果查看 |
+| Calibre | — | Calibre 验证工具 | Siemens EDA（原 Mentor）物理验证套件 |
+| RVE | — | 结果查看环境 | Calibre 的结果浏览器，定位 DRC/LVS 错误 |
+| Calibre Interactive | — | Calibre 交互界面 | 从 Virtuoso 内启动 Calibre 的接口 |
+
+---
+
+## B. 数据与库结构
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Library | lib | 库 | 一组 cell 的集合，通常对应一个项目或 PDK |
+| Cell | — | 单元 | 一个电路/版图单元，如 `Inv`、`OTA` |
+| View | — | 视图 | cell 的一种表示，如 `layout`、`schematic`、`symbol`、`extracted` |
+| Cellview | — | 单元视图 | Cell + View 的组合，是实际文件单位 |
+| Master | — | 主单元 | 被实例引用的原始 cellview |
+| Instance | inst | 实例 | 对 master 的引用，**自身只有原点，几何在 master 内** |
+| Hierarchical / Flat | — | 层次化 / 打平 | 保留调用关系 vs 展开为几何 |
+| `.cdslck` | — | 数据锁文件 | 编辑时生成的锁，异常退出会残留 |
+| `cds.lib` | — | 库定义文件 | 声明逻辑库名 → 物理路径的映射 |
+| `lib.defs` | — | 库定义（旧式） | 早期版本的等价物 |
+| GDSII / OASIS | GDS | 版图交换格式 | 交付给 foundry 的最终数据 |
+
+---
+
+## C. 坐标与格点（本项目高频混淆区）
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Database Unit | DBU | 数据库单位 | Virtuoso 内部整数坐标的最小单位，由 techfile 定义；常见为 1nm，**待以本项目 PDK 确认** |
+| User Unit | — | 用户单位 | 界面上显示的 μm |
+| Snap Grid | — | 捕捉格点 | 编辑器交互时的吸附间距，**影响手感，不等于工艺要求** |
+| Manufacturing Grid | MFG | 制造格点 | 工艺能分辨的最小位置精度，由 foundry 规定，**DRC 可能单独检查** |
+| Editing Grid / Display Grid | — | 编辑/显示网格 | 仅用于显示与操作辅助 |
+| Origin | — | 原点 | 实例的放置参考点，`inst~>xy` 返回此点 |
+| Bounding Box | bBox | 包围盒 | 对象外接矩形，`inst~>bBox` 含 master 几何 |
+| Off-Grid | — | 偏离格点 | 坐标或边长不是格点整数倍 |
+| Transform | — | 变换 | 旋转 + 镜像 + 平移的组合 |
+| R0 / R90 / R180 / R270 | — | 旋转 | 绕原点旋转 |
+| MX / MY | — | 镜像 | 沿 X / Y 轴镜像（注意与旋转组合顺序） |
+
+---
+
+## D. 器件与版图结构
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Parameterized Cell | PCell | 参数化单元 | 由 SKILL 按参数实时生成几何的器件 |
+| Component Description Format | CDF | 器件描述格式 | 定义 PCell 的参数字段、默认值、回调 |
+| Finger | nf | 指 | MOS 拆分的栅条数量 |
+| Multiplier | m | 并联倍数 | 整体并联个数，与 finger 共同决定总 W |
+| Dummy | — | 虚拟器件 | 不参与电路功能，用于保证环境一致性 |
+| Guard Ring | — | 保护环 | 环绕器件的衬底/阱接触环，收集载流子、隔离噪声 |
+| Well Tap | — | 阱接触 | 给阱提供电位的接触，防止闩锁 |
+| Deep N-Well | DNW | 深 N 阱 | 形成隔离岛，阻断衬底噪声耦合 |
+| Active / Diffusion | AA / OD | 有源区 | 形成源漏的区域 |
+| Poly | PO | 多晶硅 | 栅极材料 |
+| Contact | CO | 接触孔 | 有源区/多晶到金属层的连接 |
+| Via | — | 通孔 | 金属层之间的连接 |
+| Interdigitation | — | 交叉指状 | 器件按 A-B-A-B 交替排布 |
+| Common Centroid | — | 共质心 | 匹配器件围绕同一几何中心对称分布 |
+| Abutment | — | 邻接 / 共用 | 相邻器件共用源或漏 |
+| P&R Boundary | — | 布局布线边界 | 限定自动布线 / 飞 pin 的作用范围 |
+
+---
+
+## E. 寄生与电气
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Parasitic Extraction | PEX | 寄生提取 | 从版图提取 R/C 生成后仿网表 |
+| IR Drop | — | 电压降 | 电流流过电阻导致的电位下降 |
+| Electromigration | EM | 电迁移 | 大电流密度导致金属原子迁移，长期开路/短路 |
+| Current Density | — | 电流密度 | 单位截面积电流，EM 规则的核心量 |
+| Current Crowding | — | 电流拥挤 | 拐角、接触孔处电流分布不均 |
+| Latch-up | — | 闩锁 | CMOS 寄生可控硅被触发导致大电流 |
+| Substrate Coupling | — | 衬底耦合 | 噪声经衬底传播 |
+| Antenna Effect | — | 天线效应 | 长金属在等离子刻蚀中积累电荷击穿栅氧 |
+| Density | — | 密度 | 某层图形占面积比，过低/过高都会引发问题 |
+| CMP | — | 化学机械抛光 | 平坦化工艺，受金属密度影响 |
+
+---
+
+## F. 验证
+
+| 英文 | 缩写 | 中文 | 说明 |
+|---|---|---|---|
+| Design Rule Check | DRC | 设计规则检查 | 检查几何是否满足工艺规则 |
+| Layout Versus Schematic | LVS | 版图与原理图一致性 | 比对网表，确认连接与器件参数一致 |
+| Electrical Rule Check | ERC | 电气规则检查 | 悬空节点、电源短路等 |
+| Rule Deck | — | 规则文件 | foundry 提供的规则集合（通常为 SVRF 等格式） |
+| Runset | — | 运行配置 | 指定 rule deck + 选项 + 输入数据的配置文件 |
+| Device Filtering | — | 器件过滤 | LVS 中对特定器件忽略/合并的处理，**可能掩盖真实错误** |
+| Netlist | — | 网表 | 电路连接描述 |
+| Signoff | — | 签核 | 交付前的最终确认 |
+| Waiver | — | 豁免 | 对已知可接受违规的正式放行记录 |
+
+---
+
+## G. 常见混淆对（重点）
+
+| 容易混 | 区别 |
+|---|---|
+| Snap Grid vs Manufacturing Grid | 前者是编辑手感，后者是工艺能力；**两者值可以不同** |
+| Instance Origin vs 几何坐标 | 原点可不在格点上，而内部几何仍在格点上；反之亦然 |
+| DRC 通过 vs 合规 | DRC 只检查 rule deck 里写了的规则；格点、密度等可能另跑 |
+| Move vs Stretch | Move 整体平移；Stretch 只动选中边/点，会改变几何 |
+| LVS 通过 vs 功能正确 | LVS 只保证连接与参数一致，不保证匹配、寄生、对称 |
+| Finger vs Multiplier | 前者拆栅、共源漏；后者整体并联，版图排布不同 |
+| MX vs R180 | 单轴镜像 ≠ 旋转 180°，组合后结果不同 |

@@ -1,0 +1,180 @@
+# INDEX · 知识索引
+
+> 本表是知识库的总入口。`状态` 列见 README 第 5 节。链接为相对路径，尚未撰写的条目不带链接。
+
+---
+
+## 0. 全局文件
+
+| 文件 | 用途 |
+|---|---|
+| [README.md](README.md) | 项目定位、约定、使用方式 |
+| [ROADMAP.md](ROADMAP.md) | L1→L5 能力成长路线 |
+| [GLOSSARY.md](GLOSSARY.md) | 中英文术语对照 |
+| [CASES.md](CASES.md) | 工程案例索引 |
+| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | 待确认问题总清单 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 写作与 Git 规范 |
+| [docs/KNOWLEDGE_TEMPLATE.md](docs/KNOWLEDGE_TEMPLATE.md) | 12 字段条目模板 |
+
+---
+
+## 01_Virtuoso_Operations · 操作体系
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 01-01 | 快捷键与鼠标操作总表 | `01_shortcuts_mouse` | ⬜ todo |
+| 01-02 | 选择机制：点选 / 框选 / 层次选择 / 选择过滤器 | `02_selection_edit` | ⬜ todo |
+| 01-03 | Move / Stretch / Partial Select 的区别与误用 | `02_selection_edit` | ⬜ todo |
+| 01-04 | 窗口与视图管理、缩放层级、多层编辑 | `03_window_management` | ⬜ todo |
+| 01-05 | Library / Cell / View 三层结构与命名 | `04_library_cell_view` | ⬜ todo |
+| 01-06 | PCell / CDF / Instance Transform（R0-R270 / MX / MY） | `05_pcell_cdf_instance` | ⬜ todo |
+| 01-07 | Save / Check & Save / Refresh / Close Data | `06_data_save_lock` | ⬜ todo |
+| 01-08 | File → Close Data → All 与残留数据风险 | `06_data_save_lock` | ⬜ todo |
+| 01-09 | `.cdslck` 锁机制、多用户访问、失效锁处理 | `06_data_save_lock` | ⬜ todo |
+| 01-10 | **坐标体系：Origin / DBU / Snap Grid / Manufacturing Grid** | `07_grid_and_coordinates` | 🟡 draft → [grid_fundamentals.md](01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md) |
+| 01-11 | Off-Grid 检查与坐标对齐方法 | `07_grid_and_coordinates` | 🟡 draft → 同文件 §7 |
+
+---
+
+## 02_Project_And_Version_Management · 项目与版本管理
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 02-01 | Library 规划：BASE / WORK / TEST / RELEASE 四分法 | `01_library_structure` | ⬜ todo |
+| 02-02 | 备份与恢复策略（全库 / 单 cell / 增量） | `02_backup_restore` | ⬜ todo |
+| 02-03 | 版本命名规范与演进规则 | `03_version_naming` | ⬜ todo |
+| 02-04 | 层级依赖检查（cell 引用树、缺失 view） | `04_dependency_check` | ⬜ todo |
+| 02-05 | PDK / 技术库依赖核对 | `04_dependency_check` | ⬜ todo |
+| 02-06 | 交付检查清单（GDS / netlist / 报告 / 版本一致性） | `05_delivery_checklist` | ⬜ todo |
+
+---
+
+## 03_Linux_Workflow · Linux 工作效率
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 03-01 | 目录与文件管理（find / du / ln / rsync） | `01_file_ops` | ⬜ todo |
+| 03-02 | 权限：chmod / chown / umask 与团队协作冲突 | `02_permissions` | ⬜ todo |
+| 03-03 | ACL（setfacl / getfacl）在共享库中的用法 | `02_permissions` | ⬜ todo |
+| 03-04 | `cds.lib` 结构与常见错误 | `03_cds_lib` | ⬜ todo |
+| 03-05 | 路径定位：`cds_root` / PDK 路径 / 库真实位置 | `03_cds_lib` | ⬜ todo |
+| 03-06 | 进程检查与僵死进程处理（ps / top / kill） | `04_process_logs` | ⬜ todo |
+| 03-07 | 日志与错误排查（Virtuoso log / Calibre transcript） | `04_process_logs` | ⬜ todo |
+| 03-08 | 常用命令速查 | `05_troubleshooting` | ⬜ todo |
+
+---
+
+## 04_Layout_Optimization · 布局优化
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 04-01 | MOS 版图：源漏共用、AABB、叉指、W/L 与 finger 换算 | `01_devices` | ⬜ todo |
+| 04-02 | BJT / 电阻 / 电容的版图要点与常见结构 | `01_devices` | ⬜ todo |
+| 04-03 | Finger / Multiplier / Dummy 的取舍 | `01_devices` | ⬜ todo |
+| 04-04 | **Common Centroid 共质心** | `02_matching` | ⬜ todo |
+| 04-05 | **Interdigitation 交叉指状排布** | `02_matching` | ⬜ todo |
+| 04-06 | 差分对匹配（含走线对称性） | `02_matching` | ⬜ todo |
+| 04-07 | 电流镜匹配 | `02_matching` | ⬜ todo |
+| 04-08 | Guard Ring / Well Tap / 深 N 阱隔离 | `03_isolation` | ⬜ todo |
+| 04-09 | 器件隔离与噪声分区（模拟/数字/射频） | `03_isolation` | ⬜ todo |
+| 04-10 | 寄生控制：走线长度、层选择、屏蔽 | `04_parasitics` | ⬜ todo |
+| 04-11 | 模块布局与 TOP Floorplan | `05_floorplan` | ⬜ todo |
+
+---
+
+## 05_Routing_System · 布线体系
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 05-01 | 单线 / 总线 / 总线展开 | `01_basic` | ⬜ todo |
+| 05-02 | 差分布线：等长、等距、对称 | `02_differential` | ⬜ todo |
+| 05-03 | 时钟与偏置走线（屏蔽、避免穿越噪声区） | `03_clock_bias` | ⬜ todo |
+| 05-04 | 电源地走线的基本原则 | `04_power_ground` | ⬜ todo |
+| 05-05 | VIA 选择、堆叠、阵列与规则限制 | `05_via` | ⬜ todo |
+| 05-06 | 跨层布线与层切换策略 | `05_via` | ⬜ todo |
+| 05-07 | Pin Access 与出 pin 方向规划 | `06_pin_access` | ⬜ todo |
+| 05-08 | 拥塞识别与处理 | `06_pin_access` | ⬜ todo |
+| 05-09 | 走线寄生 R/C 的估算与控制 | `01_basic` | ⬜ todo |
+| 05-10 | TOP 级布线与模块间接口 | `07_top_routing` | ⬜ todo |
+
+---
+
+## 06_Power_And_High_Current · 电源与大电流
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 06-01 | Power Distribution 拓扑（环 / 网格 / 树） | `01_power_distribution` | ⬜ todo |
+| 06-02 | IR Drop 来源、估算与版图对策 | `02_ir_drop` | ⬜ todo |
+| 06-03 | Electromigration 原理与版图约束 | `03_electromigration` | ⬜ todo |
+| 06-04 | Current Density 计算与线宽选取 | `03_electromigration` | ⬜ todo |
+| 06-05 | VIA Array 设计与均流 | `04_via_array` | ⬜ todo |
+| 06-06 | Current Crowding 与拐角/接触孔布局 | `05_current_crowding` | ⬜ todo |
+| 06-07 | 金属层选择与叠层规划 | `01_power_distribution` | ⬜ todo |
+
+---
+
+## 07_Physical_Verification · 物理验证
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 07-01 | DRC 流程与结果分级（必改 / 可 waive / 误报） | `01_drc` | ⬜ todo |
+| 07-02 | LVS 流程、netlist 生成与 Device Filtering | `02_lvs` | ⬜ todo |
+| 07-03 | ERC / Antenna 检查 | `03_erc_antenna` | ⬜ todo |
+| 07-04 | PEX 提取与后仿衔接 | `04_pex` | ⬜ todo |
+| 07-05 | Density Fill / Dummy Fill | `05_density_fill` | ⬜ todo |
+| 07-06 | Calibre Runset 与 Rule Deck 结构 | `06_calibre_runset` | ⬜ todo |
+| 07-07 | RVE 结果分析与定位技巧 | `07_rve` | ⬜ todo |
+| 07-08 | 验证数据管理与 Signoff 判定 | `08_signoff` | ⬜ todo |
+| 07-09 | EM / IR 签核 | `08_signoff` | ⬜ todo |
+
+---
+
+## 08_SKILL_And_AI_Automation · 脚本与自动化
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 08-01 | SKILL 基础语法与数据类型 | `01_basics` | ⬜ todo |
+| 08-02 | 版图对象访问：cellView / inst / shape / bBox | `01_basics` | ⬜ todo |
+| 08-03 | 常用脚本：批量改属性、批量对齐检查、坐标导出 | `02_scripts` | ⬜ todo |
+| 08-04 | 批量操作的风险控制（先 dry-run 再执行） | `03_batch_ops` | ⬜ todo |
+| 08-05 | 参数化设计与 PCell 二次开发 | `03_batch_ops` | ⬜ todo |
+| 08-06 | 自动检查脚本（off-grid / 悬空 / 密度） | `04_auto_check` | ⬜ todo |
+| 08-07 | 错误诊断与日志输出 | `04_auto_check` | ⬜ todo |
+| 08-08 | AI 辅助脚本开发的工作流与验证责任 | `05_ai_assisted` | ⬜ todo |
+
+---
+
+## 09_PDK_And_Technology · PDK 与工艺
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 09-01 | PDK 目录结构与关键文件 | `01_pdk_structure` | ⬜ todo |
+| 09-02 | Layer / Purpose 命名体系 | `02_layer_purpose` | ⬜ todo |
+| 09-03 | Techfile：格点、层定义、规则参数 | `03_techfile` | ⬜ todo |
+| 09-04 | PCell 与 CDF 参数体系 | `04_pcell_cdf` | ⬜ todo |
+| 09-05 | 工艺设计规则的组织方式 | `05_rules` | ⬜ todo |
+| 09-06 | 不同 PDK（180nm vs 海力士 2 层铝）的差异清单 | `06_porting` | ⬜ todo |
+| 09-07 | 跨工艺迁移检查表 | `06_porting` | ⬜ todo |
+
+---
+
+## 10_AI_Knowledge_Assistant · AI 知识助手
+
+| # | 条目 | 子目录 | 状态 |
+|---|---|---|---|
+| 10-01 | 工程文档管理与命名（手册 / 培训材料 / 内部规范） | `01_doc_management` | ⬜ todo |
+| 10-02 | 知识检索方案（关键词 / 语义 / 混合） | `02_retrieval` | ⬜ todo |
+| 10-03 | 术语库建设 | `03_termbase` | ⬜ todo |
+| 10-04 | 问题案例库结构 | `04_case_library` | ⬜ todo |
+| 10-05 | SKILL 代码库 | `05_skill_library` | ⬜ todo |
+| 10-06 | DRC / LVS 错误案例库 | `06_drc_lvs_cases` | ⬜ todo |
+| 10-07 | 工艺规则索引（把 rule deck 变成可查表） | `06_drc_lvs_cases` | ⬜ todo |
+
+---
+
+## 附：案例
+
+| 编号 | 标题 | 状态 |
+|---|---|---|
+| [CASE-001](cases/CASE-001_mos_instance_grid.md) | MOS 实例坐标与 Grid（部分实例不在 0.005μm 格点） | 🟡 分析中 |
+| [CASE-002](cases/CASE-002_gate_single_side_extension.md) | MOS PCell Gate 单侧 0.001μm 延伸 | 🟡 分析中 |
