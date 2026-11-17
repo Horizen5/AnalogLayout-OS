@@ -255,3 +255,4 @@
 |---|---|---|
 | [CASE-001](cases/CASE-001_mos_instance_grid.md) | MOS 实例坐标与 Grid（部分实例不在 0.005μm 格点） | 🟡 分析中 |
 | [CASE-002](cases/CASE-002_gate_single_side_extension.md) | MOS PCell Gate 单侧 0.001μm 延伸 | 🟡 分析中 |
+| [CASE-003](cases/CASE-003_substrate_floating_and_shared.md) | 衬底悬空与共用：Label 显示 VSS 却接到其他 net | 🔴 open |
