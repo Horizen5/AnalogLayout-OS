@@ -116,6 +116,12 @@
 | Netlist | — | 网表 | 电路连接描述 |
 | Signoff | — | 签核 | 交付前的最终确认 |
 | Waiver | — | 豁免 | 对已知可接受违规的正式放行记录 |
+| LVS Rule File | — | LVS 规则文件 | 定义器件识别、层映射、连接提取与比对规则；**是规则，不是网表**（见 07-11） |
+| Source Netlist | — | 原理图 / source 网表 | 从 schematic 导出，代表设计意图（SPICE / CDL 等） |
+| Extracted Netlist | — | 版图提取网表 | 从版图几何按 LVS 规则识别出来，代表实际画出的电路；LVS 比对的是这两份网表 |
+| Property Mismatch | — | 器件属性不匹配 | 提取属性（W/L、R、C、area/perimeter 等）与 source 不一致 |
+| Parameter Mismatch | — | 参数不匹配 | 更广义的模型 / 参数差异；**与 Property 的分界随工具与 rule file 而异**（Q-063） |
+| Density Fill | — | 密度填充 | 为 CMP 密度插入的图形；会改变寄生，填完必须回归 DRC/LVS/PEX |
 
 ---
 
@@ -181,3 +187,10 @@
 | **Layer Display vs Layer Mapping vs Technology Definition** | 显示=看不看得见（不改数据）；映射=导出时的层号对照（改错=流片错层）；定义=techfile（改错=全库基线变化）。只有后两者影响流片 |
 | **电阻 Segment（串）vs 实例 m（并）** | Segment 折叠段数，是否改阻值取决于 PCell 语义；`m` 是实例级并联，阻值直接按 1/m 变化。两者不能互相替代 |
 | **引脚摆放 vs 建立连接** | Pin Placement 只把已有 pin 图元摆到位置；flight line 消失才算电气连通。摆放成功 ≠ 连上 |
+| **DRC Runset vs Rule Deck** | 前者是一次运行的配置（指向 deck + 输入/开关），后者是 foundry 的规则集合本身（见 07-11） |
+| **原理图网表 vs 版图提取网表** | 前者是设计意图，后者是从几何识别出的实际结果；LVS 比对的是这两者，不判断谁对 |
+| **`.sp` 文件 vs LVS 规则文件** | 前者通常是网表（数据），后者是规则文本；**扩展名不是判据，看内容** |
+| **Device Filtering vs 普通器件筛选** | 前者只在 LVS 比对时排除对象（不改数据），后者真的增删设计器件；前者可能制造假通过 |
+| **Ignore / Filter / Reduce / Remove** | 四个词概念不同，且**是否标准关键字、语义与默认值随工具 / PDK 而变**，不得跨工具套用（Q-063，见 07-11） |
+| **图形相邻 vs 电气连接** | 相邻 ≠ 相接；同一图层 ≠ 同一 net（见 05-12、04-13） |
+| **显示颜色变化 vs 真实图层变化** | 颜色 / 可见性是显示状态，不改数据库里的 layer/purpose（见 01-12） |

@@ -2,7 +2,7 @@
 
 > 本表是知识库的总入口。`状态` 列的通用定义见 [README §6 状态标记体系](README.md#6-状态标记体系)；
 > 11、12 两章使用模块内自己的状态定义（项目进行中 / backlog 未开始等），两处含义不要混用。
-> 链接为相对路径，尚未撰写的条目不带链接。
+> 链接为相对路径，尚未撰写的条目不带链接；各模块 `README.md` 入口见每章标题下的「模块说明」。
 
 ---
 
@@ -11,16 +11,19 @@
 | 文件 | 用途 |
 |---|---|
 | [README.md](README.md) | 项目定位、约定、使用方式 |
-| [ROADMAP.md](ROADMAP.md) | L1→L5 能力成长路线 |
+| [ROADMAP.md](ROADMAP.md) | L0→L5 能力成长路线 |
 | [GLOSSARY.md](GLOSSARY.md) | 中英文术语对照 |
 | [CASES.md](CASES.md) | 工程案例索引 |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | 待确认问题总清单 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 写作与 Git 规范 |
 | [docs/KNOWLEDGE_TEMPLATE.md](docs/KNOWLEDGE_TEMPLATE.md) | 12 字段条目模板 |
+| [NIGHTLY_REPORT.md](NIGHTLY_REPORT.md) | 夜间自主维护执行记录（不参与知识条目编号） |
 
 ---
 
 ## 01_Virtuoso_Operations · 操作体系
+
+> 模块说明：[01 · Virtuoso 操作体系](01_Virtuoso_Operations/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
@@ -42,6 +45,8 @@
 
 ## 02_Project_And_Version_Management · 项目与版本管理
 
+> 模块说明：[02 · 项目与版本管理](02_Project_And_Version_Management/README.md)
+
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 02-01 | Library 规划：BASE / WORK / TEST / RELEASE 四分法 | `01_library_structure` | ⬜ todo |
@@ -54,6 +59,8 @@
 ---
 
 ## 03_Linux_Workflow · Linux 工作效率
+
+> 模块说明：[03 · Linux 工作效率](03_Linux_Workflow/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
@@ -69,6 +76,8 @@
 ---
 
 ## 04_Layout_Optimization · 布局优化
+
+> 模块说明：[04 · Layout 布局优化](04_Layout_Optimization/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
@@ -91,6 +100,8 @@
 
 ## 05_Routing_System · 布线体系
 
+> 模块说明：[05 · Routing 布线体系](05_Routing_System/README.md)
+
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 05-01 | 单线 / 总线 / 总线展开 | `01_basic` | ⬜ todo |
@@ -104,10 +115,13 @@
 | 05-09 | 走线寄生 R/C 的估算与控制 | `01_basic` | ⬜ todo |
 | 05-10 | TOP 级布线与模块间接口 | `07_top_routing` | ⬜ todo |
 | 05-11 | **Fly Pin 自动放置**（Pin Placement / `_vfpPlacePin` / flight line） | `06_pin_access` | 🟡 draft → [fly_pin_placement.md](05_Routing_System/06_pin_access/fly_pin_placement.md) |
+| 05-12 | **电气连接 / 物理连接 / 命名体系**（Net / Pin / Label / Terminal / Layer / Hierarchy） | `01_basic` | 🟡 draft → [connection_vs_naming.md](05_Routing_System/01_basic/connection_vs_naming.md) |
 
 ---
 
 ## 06_Power_And_High_Current · 电源与大电流
+
+> 模块说明：[06 · 电源与大电流设计](06_Power_And_High_Current/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
@@ -123,6 +137,8 @@
 
 ## 07_Physical_Verification · 物理验证
 
+> 模块说明：[07 · Physical Verification](07_Physical_Verification/README.md)
+
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 07-01 | DRC 流程与结果分级（必改 / 可 waive / 误报） | `01_drc` | ⬜ todo |
@@ -134,10 +150,14 @@
 | 07-07 | RVE 结果分析与定位技巧 | `07_rve` | ⬜ todo |
 | 07-08 | 验证数据管理与 Signoff 判定 | `08_signoff` | ⬜ todo |
 | 07-09 | EM / IR 签核 | `08_signoff` | ⬜ todo |
+| 07-10 | **物理验证检查项与错误类型全景**（DRC 规则族 / LVS 错误族 / 其他验证） | `01_drc` | 🟡 draft → [verification_check_categories.md](07_Physical_Verification/01_drc/verification_check_categories.md) |
+| 07-11 | **验证工件与八组易混淆概念**（Runset / Rule Deck / Netlist / Device Filtering / Pass 边界） | `06_calibre_runset` | 🟡 draft → [verification_artifacts_and_confusions.md](07_Physical_Verification/06_calibre_runset/verification_artifacts_and_confusions.md) |
 
 ---
 
 ## 08_SKILL_And_AI_Automation · 脚本与自动化
+
+> 模块说明：[08 · SKILL 与 AI 自动化](08_SKILL_And_AI_Automation/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
@@ -154,6 +174,8 @@
 
 ## 09_PDK_And_Technology · PDK 与工艺
 
+> 模块说明：[09 · PDK 与 Technology](09_PDK_And_Technology/README.md)
+
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 09-01 | PDK 目录结构与关键文件 | `01_pdk_structure` | ⬜ todo |
@@ -167,6 +189,8 @@
 ---
 
 ## 10_AI_Knowledge_Assistant · AI 知识助手
+
+> 模块说明：[10 · AI Knowledge Assistant](10_AI_Knowledge_Assistant/README.md)
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
