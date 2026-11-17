@@ -83,6 +83,11 @@
 | Common Centroid | — | 共质心 | 匹配器件围绕同一几何中心对称分布 |
 | Abutment | — | 邻接 / 共用 | 相邻器件共用源或漏 |
 | P&R Boundary | — | 布局布线边界 | 限定自动布线 / 飞 pin 的作用范围 |
+| Substrate / Bulk | p-sub | 衬底 / 硅本体 | 整片硅本体；单阱工艺里 **全片一个连续节点**，通常接最低电位。**不是局部岛**，与 Nwell 的"合并"是不同层级（见 CASE-003 §3） |
+| Body / Bulk Terminal | B | 体端 / 第 4 端 | MOS 沟道下方那块硅的电气端子：NMOS→p-sub/Pwell，PMOS→Nwell |
+| Body Tie / Substrate Contact | — | 体连接 / 衬底接触 | 把 body/衬底经重掺杂区 + contact 接到金属的低阻通路；决定 body 属于哪个 net。**有 tap ≠ 接对 net** |
+| Floating Node / Floating Body | — | 悬空节点 / 悬空体 | body/阱/衬底无低阻直流路径到确定电位 → 电位不定、体效应、结正偏、闩锁风险；判据用提取网表而非目视 |
+| Triple Well / Deep N-Well | DNW | 三阱 / 深 N 阱 | 提供隔离岛，使局部 p 阱可与全局 p-sub 分开偏置（是否可用 🔶 依赖 PDK → Q-073） |
 
 ---
 
@@ -194,3 +199,6 @@
 | **Ignore / Filter / Reduce / Remove** | 四个词概念不同，且**是否标准关键字、语义与默认值随工具 / PDK 而变**，不得跨工具套用（Q-063，见 07-11） |
 | **图形相邻 vs 电气连接** | 相邻 ≠ 相接；同一图层 ≠ 同一 net（见 05-12、04-13） |
 | **显示颜色变化 vs 真实图层变化** | 颜色 / 可见性是显示状态，不改数据库里的 layer/purpose（见 01-12） |
+| **Label / 文字名 vs 实际 net 归属** | 文字写 `VSS` 不代表该图形连到 VSS；net 归属由几何 + connectivity 决定，以提取网表为准（见 05-12、CASE-003） |
+| **p-sub 全局节点 vs Nwell 局部岛** | p-sub 全片连续、天然共用；Nwell 是局部岛，才有"要不要合并"。把阱的合并判据套到衬底是层级错误（CASE-003 §3） |
+| **衬底/阱悬空 vs body 端子未接** | 整片浮空、单个阱浮空、单个器件 body 未连是三种失效，排查方向不同（04-12 §4.1、CASE-003 §4.2） |
