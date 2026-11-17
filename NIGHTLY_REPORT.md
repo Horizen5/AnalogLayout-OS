@@ -125,7 +125,19 @@
 
 ## 10. 提交记录
 
-按 [CONTRIBUTING.md](CONTRIBUTING.md)「一次提交一件事」拆分为 3 个提交，提交信息格式 `<type>(<scope>): <subject>`；具体 hash 见 `git log`。推送目标为 `origin/main`（私有仓库）。
+按 [CONTRIBUTING.md](CONTRIBUTING.md)「一次提交一件事」拆分为 **5 个提交**（均显式 `git add` 指定文件，未使用 `git add -A`），格式 `<type>(<scope>): <subject>`：
+
+| 序 | hash | 主题 | 范围 |
+|---|---|---|---|
+| 1 | `77424fc` | `fix(governance): align roadmap labels, fix broken links and entry-length rule` | README / CONTRIBUTING / 模板 / 11 README / T-001 |
+| 2 | `e1f3529` | `docs(01,04,05): complete five discussed entries and add connection/naming entry` | 5 个技术条目完善 + 04/05 模块 README + 05-12 新条目 |
+| 3 | `e0cfb4a` | `case(CASE-001,002): add ten-concept matrix and nine-step investigation flow` | 两个案例 |
+| 4 | `d58ef31` | `feat(07): add verification check categories and artifact/confusion entries` | 07-10 / 07-11 + 07 README |
+| 5 | `4e7558c` | `docs(index,report): wire new entries, glossary and nightly report` | INDEX / GLOSSARY / OPEN_QUESTIONS / 本报告 |
+
+> 本表 hash 的回填本身构成第 6 个记录性提交（`docs(report): record commit hashes`），不含任何知识内容改动。
+
+推送目标 `origin/main`（私有仓库）。提交信息中不含任何凭据或工艺参数原值。
 
 ---
 
