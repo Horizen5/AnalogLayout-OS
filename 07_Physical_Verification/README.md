@@ -23,6 +23,8 @@
 | **Density** | 各层图形密度 | 局部均匀性 | 只看全局不看窗口 |
 | **EM/IR** | 电流密度与压降 | 动态瞬态（取决于工具） | 用平均电流而非峰值 |
 
+> 规则族与错误类型的逐条含义见 [07-10 检查项与错误类型全景](01_drc/verification_check_categories.md)；Runset / Rule Deck / Netlist / Device Filtering 等工件的辨析见 [07-11 验证工件与八组易混淆概念](06_calibre_runset/verification_artifacts_and_confusions.md)。
+
 ## 能力清单
 
 | 能力 | 达标表现 |
@@ -57,6 +59,15 @@
 | `07_rve` | RVE 使用、定位技巧 |
 | `08_signoff` | 签核清单、EM/IR 签核、数据归档 |
 
+## 已建条目
+
+完整清单见 [INDEX.md](../INDEX.md#07_physical_verification--物理验证)。已建的是**概念条目**，流程类 07-01 ~ 07-09 仍为 ⬜ todo：
+
+- 🟡 [物理验证检查项与错误类型全景](01_drc/verification_check_categories.md)（DRC 规则族 / LVS 错误族 / 其他验证）
+- 🟡 [验证工件与八组易混淆概念](06_calibre_runset/verification_artifacts_and_confusions.md)（含 Ignore / Filter / Reduce / Remove、DRC Pass 与制造合规、LVS Pass 与版图质量）
+
+> 两篇只写**概念与判据**：不写规则数值、不写具体工具命令；涉及字段/开关一律标注"查本 PDK / 本工具文档"（→ Q-063）。新条目已在 [INDEX.md](../INDEX.md) 07 章登记为 07-10 / 07-11。
+
 ## 与其他模块的边界
 
 - 几何怎么改 → 01 / 04 / 05
@@ -71,6 +82,7 @@
 | DRC deck 是否含 grid 检查 | Q-013 |
 | waiver 审批流程 | Q-032 |
 | PEX corner 与频率约定 | Q-034 |
+| 本 EDA 工具的 LVS 术语与 Calibre/SVRF 是否一致（Ignore/Filter/Reduce/Remove、Property/Parameter 字段、runset 载体） | Q-063 |
 
 ## 本模块最容易踩的坑
 
