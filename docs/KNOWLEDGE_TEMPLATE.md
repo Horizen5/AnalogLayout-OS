@@ -157,7 +157,7 @@ English Name (ABBR)
 
 ```markdown
 > 状态：🟡 draft ｜ 最后验证：2026-11-16 ｜ 环境：Virtuoso Layout XL（版本待补）/ 180nm（PDK 待补）
-> 关联：[CASE-001](...)｜[CASE-002](...)
+> 关联：CASE-001、CASE-002（示例编号，仅示范写法，非真实链接）
 ```
 
 映射到新字段：

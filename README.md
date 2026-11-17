@@ -58,11 +58,12 @@ AnalogLayout OS 不是教程笔记合集，而是一套**面向真实交付流�
 AnalogLayout-OS/
 ├── README.md                 # 本文件：定位、约定、使用方式
 ├── INDEX.md                  # 知识索引（模块 × 条目 × 状态）
-├── ROADMAP.md                # 能力成长路线 L1→L5
+├── ROADMAP.md                # 能力成长路线 L0→L5
 ├── GLOSSARY.md               # 中英文术语表
 ├── CASES.md                  # 工程案例索引
 ├── OPEN_QUESTIONS.md         # 待确认问题总清单（本库的"未决账本"）
 ├── CONTRIBUTING.md           # 写作规范 + Git 工作流
+├── NIGHTLY_REPORT.md         # 夜间自主维护执行记录（非知识条目）
 ├── docs/
 │   └── KNOWLEDGE_TEMPLATE.md # 12 字段统一条目模板
 ├── 01_Virtuoso_Operations/       # 操作体系

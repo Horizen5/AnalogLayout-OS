@@ -48,6 +48,8 @@
 | `LOG.md` | 动态过程：今天干了什么、卡在哪、怎么解 | 每天或每事件 | 当下的你 |
 | `REVIEW.md` | 结构化提炼：根因、教训、可复用项 | 阶段结束 / 项目结束 | 未来的你 |
 
+> 模板文件（复制即用）：[PROJECT.md](_TEMPLATE/PROJECT.md)｜[LOG.md](_TEMPLATE/LOG.md)｜[REVIEW.md](_TEMPLATE/REVIEW.md)
+
 **不要混写**。把过程写进 PROJECT.md，或把结论写进 LOG.md，都会让两边都失效。
 
 ---

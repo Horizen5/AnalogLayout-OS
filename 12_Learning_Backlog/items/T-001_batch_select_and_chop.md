@@ -111,6 +111,6 @@ Cadence 官方社区博客《Usability Enhancements in the Chop Command》明确
 
 ## 6. 结案后要做的
 
-1. 把结论写进 [`01_Virtuoso_Operations/02_selection_edit/`](../../01_Virtuoso_Operations/02_selection_edit/)
+1. 把结论写进 [01 模块说明（02_selection_edit 待撰写）](../../01_Virtuoso_Operations/README.md)
 2. 本条目状态改 🟢，只保留一行链接
 3. 若发现"某种情况下 line mode 会切坏"，补进 `07_Physical_Verification/01_drc/` 的常见错误表
