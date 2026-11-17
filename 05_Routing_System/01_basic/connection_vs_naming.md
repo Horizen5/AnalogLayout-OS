@@ -9,8 +9,8 @@
 | 证据来源 | 连通性与版图数据模型的通用概念（E3）；示意图为抽象几何示意，非本项目截图；本项目 layer/purpose 表与 pin 命名约定未取得 |
 | 证据等级 | E3（概念与几何判据）／ E5（本项目具体命名，未验证） |
 | 验证日期 | 未验证（概念层已核对；本环境的层名与 label 约定未查） |
-| 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)（abutment 被拉开导致连接变化） |
-| 修改记录 | 2026-11-17 · 初稿 · 建立"连接 / 层 / 命名"三层分界，并补几何示意图 |
+| 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)（abutment 被拉开导致连接变化）｜[CASE-003](../../cases/CASE-003_substrate_floating_and_shared.md)（衬底 Label 显示 VSS 却接到其他 net，现场观察未定位） |
+| 修改记录 | 2026-11-17 · 关联 CASE-003（衬底/tap 上 label 与 net 显示不一致的现场观察）；§8 增一条常见错误<br>2026-11-17 · 初稿 · 建立"连接 / 层 / 命名"三层分界，并补几何示意图 |
 
 ## 1. 名称
 
@@ -178,6 +178,7 @@ terminal "IN"  ── net "IN"  ──┐     ┌─ pin 图元（M1 drawing 上
 | 跨层没打 via 却以为连通 | 忘记唯一跨层手段 | Open |
 | via 加了一边 enclosure 不足 | 只看了看"有没有 via" | 连接不可靠 / 规则违规 |
 | 过滤/隐藏某层后误判"线没了" | 把显示状态当数据（见 [LSW 条目](../../01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md)） | 误判为 Open |
+| 衬底/tap 上文字写 `VSS`，高亮却指向别的 net | 把 Label / 文字当电气连接，或显示源未确认（label？flight line？提取网表？） | 误判为"接错"并动手改；须回到提取网表判定（→ [CASE-003](../../cases/CASE-003_substrate_floating_and_shared.md)、Q-069 / Q-070） |
 
 ## 9. 排查方法
 
@@ -220,4 +221,5 @@ terminal "IN"  ── net "IN"  ──┐     ┌─ pin 图元（M1 drawing 上
 - 本库：[LSW 图层列表与显示/映射/定义的分界](../../01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md)
 - 本库：[不同电位的 DIFF](../../04_Layout_Optimization/03_isolation/diffusion_potential_isolation.md)（"图形相邻 ≠ 电气连接"在器件层的对应结论）
 - 本库：[GLOSSARY §G 操作术语 / §I 常见混淆对](../../GLOSSARY.md)｜[CASE-001](../../cases/CASE-001_mos_instance_grid.md)
+- 本库：[CASE-003 衬底悬空与共用](../../cases/CASE-003_substrate_floating_and_shared.md)（Label 显示名 ≠ net 归属的现场观察，🔴 未定位）
 - 外部：本项目 PDK 的 layer-purpose 表与布线规则章节（⚠️ 待补 → Q-004）
