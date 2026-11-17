@@ -40,6 +40,8 @@
 
 **对称性必须贯穿到最后一层金属。** 器件对称、走线不对称，等于白做（差分对尤其）。
 
+**连接与命名是三件事**：几何接触（物理连接）、net 归属（电气连接）、net / pin / label 文本（命名）互不替代；摆好 pin ≠ 连上。详见 [连接与命名体系](01_basic/connection_vs_naming.md)。
+
 ## 子目录说明
 
 | 目录 | 放什么 |
@@ -57,6 +59,7 @@
 完整清单见 [INDEX.md](../INDEX.md#05_routing_system--布线体系)。已建：
 
 - 🟡 [Fly Pin 自动放置（Pin Placement / `_vfpPlacePin` / flight line）](06_pin_access/fly_pin_placement.md)
+- 🟡 [电气连接 / 物理连接 / 命名体系（Net / Pin / Label / Terminal / Layer / Hierarchy）](01_basic/connection_vs_naming.md)
 
 > 该篇记的是"pin 摆上去 ≠ 连上了"：flight line 由连通性驱动，只有画出真实金属才消失。
 
@@ -64,6 +67,7 @@
 
 - 电源网络的**电流能力/EM/IR** → 06；本模块只讲"怎么走"
 - DRC 对线宽/间距的判定 → 07
+- Open / Short / Port / Net Mismatch 的错误归类 → [07-10](../07_Physical_Verification/01_drc/verification_check_categories.md)
 - 布线引起的后仿恶化 → 07-04
 
 ## 待确认

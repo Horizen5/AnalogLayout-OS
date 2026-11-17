@@ -10,7 +10,7 @@
 | 证据等级 | E3（概念、结构判据）／ E5（本工艺数值与失效阈值） |
 | 验证日期 | 未验证（原理层已核对，本 PDK 规则未查） |
 | 相关案例 | — |
-| 修改记录 | 2026-11-17 · 初稿 · 明确"阱隔离"与"有源区隔离"是两套不同判据 |
+| 修改记录 | 2026-11-17 · 补 N+/P+ diffusion、Nwell/Pwell 与 DIFF 关系、§4.5 图形≠电气四条判据<br>2026-11-17 · 初稿 · 明确"阱隔离"与"有源区隔离"是两套不同判据 |
 
 ## 1. 名称
 
@@ -49,6 +49,17 @@ Diffusion / Active / OD (Oxide-Defined) Potential Isolation
 
 > **Implant 决定"是什么"，DIFF 决定"在哪、有多大"，Contact 决定"接到哪"，STI 决定"和谁分开"，Well 决定"body 是什么电位"。**
 
+**术语补充**：所谓 **N+ diffusion / P+ diffusion**，不是两种独立的版图层，而是**同一类几何（DIFF）+ 不同注入掩膜**的结果：
+
+| 叫法 | 实际构成 | 用在哪 |
+|---|---|---|
+| **N+ diffusion** | DIFF + `N+ implant` | NMOS 源漏、**Nwell tap**（n+ 接触） |
+| **P+ diffusion** | DIFF + `P+ implant` | PMOS 源漏、**Psub / Pwell tap**（p+ 接触） |
+
+**Contact 的作用**：在有源区（或多晶）上开孔并填充金属，把"这块硅"接到某一层金属；金属再按 net 连出去。所以 **DIFF 只提供"可以接的位置"，contact + 金属才决定它属于哪个 net**。这也是为什么同一块连续 DIFF 上打两个不同 net 的 contact 会直接短路（§4.2）。
+
+**Nwell / Pwell 与 DIFF 的关系**：阱是更深的一层掺杂区，承载 body 电位；DIFF 是阱（或衬底）表面被 STI 圈出来的硅岛。**一块 Nwell 内可以有多块电位各不相同的 DIFF**（PMOS 源漏即如此），阱本身却只能有一个电位。这个分层是 [Nwell 电位隔离](nwell_potential_isolation.md) §4.0 / §4.6 的基础。
+
 ### 4.2 连续有源区 vs 独立有源区（电气连接关系）
 
 | 几何状态 | 电学事实 | 什么时候是对的 | 什么时候是错的 |
@@ -83,6 +94,22 @@ Diffusion / Active / OD (Oxide-Defined) Potential Isolation
 | 不同 Nwell，DIFF 电位相同 | ✅ 正常 | 阱分开，但金属把它们连起来即可 |
 | 同一块连续 DIFF，两端电位不同 | ❌ 短路 | 一块硅只能有一个电位 |
 | 同一口 Nwell，两个不同偏置（例如一个接 VDD、一个接 0.6V） | ❌ 不可能 | 一口阱只能有一个电位；要分开就得拆阱 |
+
+### 4.5 物理结构 ≠ 电气连接：四条反直觉判据
+
+本篇的重点不是"记住层名"，而是**不要把图形关系当成电气关系**：
+
+| 图形上看起来 | 电气事实 | 正确判据 |
+|---|---|---|
+| 两块 DIFF **挨得很近 / 图形相邻** | **不相连** | STI 之间是绝缘介质；"相邻"不是"相接" |
+| 两块 DIFF 都在 **同一图层**（都是 `DIFF drawing`） | **不一定同一 net** | 同一图层只说明材料与工艺相同；net 由 contact / 金属决定 |
+| 两块 DIFF 被**同一块 Nwell** 覆盖 | **不一定同一 net** | 阱是 body 电位域，不是源漏之间的连线 |
+| 上下两层金属俯视**重叠** | 默认**不相连** | 只有 via 才建立跨层连接（见 [连接与命名体系](../../05_Routing_System/01_basic/connection_vs_naming.md) §4.3） |
+
+> **一句话**：图形相邻 ≠ 电气连接；同一图层 ≠ 同一网络；同一口阱 ≠ 同一节点；跨层重叠 ≠ 短路。
+> 反过来也成立：**两块分开的图形，仍可能通过上层金属被接成同一个 net**。所以判断"是不是同一个节点"永远要回到 **contact / 金属 / net 高亮 / LVS**，而不是目视几何。
+
+> ⚠️ 与 Nwell 篇的分工：本篇讲**有源区**（靠 STI + 间距断开）；[Nwell 电位隔离](nwell_potential_isolation.md) 讲**阱**（靠阱间距 / DNW 断开，STI 无效）。**不同电位的 DIFF 不要求使用不同 Nwell**——是否拆阱取决于器件结构、阱结构、PDK 规则与设计要求四类前提，见该篇 §4.6。
 
 ## 5. 为什么需要
 
@@ -178,7 +205,7 @@ Diffusion / Active / OD (Oxide-Defined) Potential Isolation
 ## 12. 相关知识链接
 
 - 本库：[MOS 电容的 Nwell 电位隔离](nwell_potential_isolation.md)（**阱**的判据，与本篇互补）
-- 本库：[Guard Ring / Well Tap / 深 N 阱隔离（04-08）](../03_isolation/)
-- 本库：[MOS 版图：源漏共用、AABB、叉指（04-01）](../01_devices/)
+- 本库：[Guard Ring / Well Tap / 深 N 阱隔离（04-08，⬜ 待撰写）](../README.md)
+- 本库：[MOS 版图：源漏共用、AABB、叉指（04-01，⬜ 待撰写）](../README.md)
 - 本库：[坐标与格点体系（01-10）](../../01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md)
 - 外部：本项目 PDK 的 Active / STI / Well 设计规则章节（⚠️ 章节待补 → Q-004）

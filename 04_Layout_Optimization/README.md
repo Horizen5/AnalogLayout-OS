@@ -75,6 +75,20 @@
 
 > 后两篇要成对读：**有源区靠 STI 分隔，阱不靠 STI**。把两者的判据混用，是隔离类错误的头号来源。
 
+## 术语对照（本模块覆盖范围）
+
+> 下表只做**归属与状态映射**，术语定义统一维护在 [GLOSSARY.md](../GLOSSARY.md)，**不在本文件重复维护定义**（避免同一知识点多处各写一份）。
+
+| 类别 | 术语 | 归属子目录 / 条目 | 状态 |
+|---|---|---|---|
+| 匹配 | MOS Matching、Common Centroid、Interdigitation、Dummy MOS、Differential Pair、Symmetry | `02_matching`（04-04 ~ 04-06） | ⬜ todo |
+| 器件结构 | Multi-Finger、Device Orientation、源漏共用（abutment） | `01_devices`（04-01 / 04-03） | ⬜ todo |
+| 隔离 | Well Isolation、Guard Ring、Substrate Contact / Well Tap、DNW | `03_isolation`（04-08 待撰写；**04-12 / 04-13 已建**） | 🟡 部分已建 |
+| 寄生 | Parasitic Capacitance、Parasitic Resistance | `04_parasitics`（04-10） | ⬜ todo |
+| 布局 | Floorplan、信号流、电源走向、噪声分区 | `05_floorplan`（04-11 / 04-09） | ⬜ todo |
+
+> `04-12` / `04-13` 已写清"不同电位 DIFF ≠ 不同电位 Nwell""阱隔离靠阱间距而非 STI"；`04-14` 已写清电阻 Segment/Connection 与 dummy 接法的三层区分。匹配类条目仍是本模块最大缺口，与 [ROADMAP 当前位置](../ROADMAP.md#当前所处位置)「L1→L2 过渡、补齐 04 匹配」一致。
+
 ## 与其他模块的边界
 
 - 布线细节（等长、层切换、via）→ 05

@@ -10,7 +10,7 @@
 | 证据等级 | E3（菜单路径 / 表单字段 / boundary 前提，均有手册原文）；E4（`_vfpPlacePin` 入口，本人操作但本库未独立复现）；E5（跨版本行为推断） |
 | 验证日期 | 2026-11-17（仅完成文档核对；表单操作未在本库环境逐项复现） |
 | 相关案例 | — |
-| 修改记录 | 2026-11-17 · 初稿 · 依据 IC6.1.8 手册建立，未验证项全部登记为 Q-058 |
+| 修改记录 | 2026-11-17 · 补 Step 1 公开社区资料（E4，仅核实方向）与 Step 8 使用后 Pin 位置/Net Name 检查<br>2026-11-17 · 初稿 · 依据 IC6.1.8 手册建立，未验证项全部登记为 Q-058 |
 
 ## 1. 名称
 
@@ -98,6 +98,23 @@ _vfpPlacePin()
 2. 内部函数没有兼容性承诺，升级后可能消失或被改名。
 3. **所有字段与行为以菜单入口的表单为准**，函数只是"少点两下菜单"的别名。真正要脚本化时，应查手册 `Setting Pin Placement Constraints using SKILL Functions` 一节（指向公开 API），而不是猜这个内部函数。
 
+### Step 1 补充 · 公开社区资料（E4，仅作核实方向，不得当官方结论）
+
+2026-11-17 检索到的中文社区文章（个人博客 / 公众号转载）对"飞 pin"的描述，与本篇前置条件大体一致，可作为**复现线索**，但等级为 **E4**，不是 Cadence 官方文档：
+
+| 社区说法 | 与本篇的关系 | 本库处理 |
+|---|---|---|
+| 需保证 layout 处于 **XL 状态**、cell 被 **P&R Boundary** 包围（涉及次当前层时该层也要有 boundary） | 与 Step 0 一致 | 相互印证，仍以本环境实测为准 |
+| **需要飞的 pin 要提前生成并放在版图中** | 与 §7 Step 7「不凭空创建」一致 | 相互印证 |
+| **对应走线上应具有对应 pin 的 net 名称，否则无法飞 pin** | 本篇此前未记录 | ⚠️ 标为待验证；它提示 **net 名称匹配可能是飞 pin 的前提**，见 Step 8 |
+| 飞过去的 **pin 与 Label 会自动匹配对应层次**，pin 大小保持与目标线宽一致 | 与 §7 Step 6「re-layered and re-sized」方向一致 | ⚠️ 具体行为待验证 |
+| "当前层" = **Display Level 0**，"次当前层" = **Display Level 1** | 给 §7 Step 6 的"层级"一个更精确的解释 | ⚠️ 术语待在本环境核实 |
+| 次当前层飞 pin 需把 block 的 **cell type 设为 softMacro**，并在 Objects 中选中 Soft Blocks | 本篇此前未记录 | ⚠️ 待验证；涉及 cell type 设置，操作前先查手册 |
+
+> ⚠️ 同一批资料里同时出现了 `_vfpPlacePin()` 与 `vfpPlacePin()` **两种写法**（后者疑似转述脱字）。这本身就说明：**该符号属于未公开的内部函数，社区转述不可作为参数表或调用依据**。
+> 本节只保留"存在这一类说法"的事实，**不记录参数、返回值，也不提供可直接复制的完整 SKILL 示例**。
+> 进一步核实方向：① 本机 CIW 试调用并观察是否打开表单；② 用官方手册 `Pin Placement` / `Setting Pin Placement Constraints using SKILL Functions` 一节核对公开 API；③ 补录本机 Virtuoso 版本（Q-001）。→ **Q-058**
+
 ### Step 2 · 在 pin 表里选 pin
 
 表单打开后显示 **Pin Planner 页签**，列出"当前 scope 内的所有 pin"。
@@ -158,6 +175,23 @@ _vfpPlacePin()
 | 例外：soft/top pin 连到**多个 hard block pin** | `Edge = To Hard Block Multi Pin` + `No Constraint (Floating)` 时，工具会**额外创建** pin 以匹配 hard block pin 数量（**ICADVM18.1 only**），并在 CIW 打报告 |
 
 > 这条例外恰好证明默认行为：**"不创建"是常态，"创建"是显式声明的特例。**
+
+### Step 8 · 使用后检查：Pin 的位置与 Net Name
+
+Pin Placement 只负责"把已有 pin 摆到位置"。**摆完必须逐项复核**，否则容易出现"位置对了、名字错了"或"摆上去了、其实没连上"：
+
+| 检查项 | 怎么做 | 合格判据 |
+|---|---|---|
+| **Pin 位置** | Pin Planner 表单按 `Status` 过滤；再用坐标读数 / 目视核对是否落在指定 Edge / Order / 固定位置 | `Unplaced` 计数为 0；坐标与约束一致；未被后续 `Apply` 打回默认位置 |
+| **Pin 所在层与尺寸** | 选中 pin 图元读属性（layer / purpose / width / height） | 与目标走线或端子的层一致；尺寸未被 net PRO `minWidth` 静默回退 |
+| **Net Name（pin 归属的 net）** | 高亮该 net / 用 Net Tracer 或 XL Probe 在 schematic 与 layout 间交叉定位；读 pin 图元关联的 net 名 | pin 关联到**预期的 net**，没有并到相邻 net |
+| **Label 文本** | 读 pin 上的 label 文本，与 schematic terminal 名**逐字**比对 | 完全一致（含大小写、总线位 `<n>`、全局名 `!`） |
+| **目标走线 / 端子的 net 名** | 高亮目标走线，确认它带的是同一个 net 名 | 与 pin 一致；若走线无名或名字不同，飞 pin 可能不生效（社区说法，E4 待验证） |
+| **是否真正连通** | 看 flight line 是否消失；再跑 LVS | 飞线消失 + LVS 无 port / net 类报错 |
+| **层级归属** | 进 / 出层级（`e` / `^e`）观察 pin 属于哪一级 cellview | pin 属于预期 cellview；`Level-1 pin` 的放置对象正确 |
+
+> ⚠️ **顺序不能反**：先确认 net 名字对得上，再判断"为什么飞线还在"。名字不匹配时，位置摆得再准也不会被认成同一个 net。
+> ⚠️ **摆好 ≠ 连上**（本篇 §7 Step 6 / §10）：flight line 由 connectivity 驱动，只有画出真实金属才消失；LVS 的 port / net 报告是最终判据。相关概念见 [连接与命名体系](../01_basic/connection_vs_naming.md)。
 
 ## 8. 常见错误
 
