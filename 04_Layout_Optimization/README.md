@@ -72,6 +72,7 @@
 - 🟡 [电阻 Segment 与 Connection：串并联等效与 dummy 接法](01_devices/resistor_segment_connection.md)
 - 🟡 [MOS 电容的 Nwell 电位隔离](03_isolation/nwell_potential_isolation.md)
 - 🟡 [不同电位的 DIFF：DIFF/OD/Active、Implant、Well、STI 的概念分界](03_isolation/diffusion_potential_isolation.md)
+- 🟡 [衬底隔离的两种层次与 LVS 软连接（DNW 环 / SUBD·PSUB2 / Soft Connect）](03_isolation/substrate_isolation_soft_connect.md)
 
 > 后两篇要成对读：**有源区靠 STI 分隔，阱不靠 STI**。把两者的判据混用，是隔离类错误的头号来源。
 
@@ -83,7 +84,7 @@
 |---|---|---|---|
 | 匹配 | MOS Matching、Common Centroid、Interdigitation、Dummy MOS、Differential Pair、Symmetry | `02_matching`（04-04 ~ 04-06） | ⬜ todo |
 | 器件结构 | Multi-Finger、Device Orientation、源漏共用（abutment） | `01_devices`（04-01 / 04-03） | ⬜ todo |
-| 隔离 | Well Isolation、Guard Ring、Substrate Contact / Well Tap、DNW | `03_isolation`（04-08 待撰写；**04-12 / 04-13 已建**） | 🟡 部分已建 |
+| 隔离 | Well Isolation、Guard Ring、Substrate Contact / Well Tap、DNW、Soft Connect、PSUB2/SUBD | `03_isolation`（04-08 待撰写；**04-12 / 04-13 / 04-15 已建**） | 🟡 部分已建 |
 | 寄生 | Parasitic Capacitance、Parasitic Resistance | `04_parasitics`（04-10） | ⬜ todo |
 | 布局 | Floorplan、信号流、电源走向、噪声分区 | `05_floorplan`（04-11 / 04-09） | ⬜ todo |
 
@@ -101,7 +102,8 @@
 |---|---|
 | PDK 的匹配相关规则（如最小 dummy 要求） | Q-004 |
 | 1nm 级几何差异对匹配的实际影响 | Q-026 |
-| 衬底 / body 电位、悬空与共用（CASE-003 现场观察，尚未定位） | Q-069 ~ Q-078 |
+| 衬底 / body 电位、悬空与共用（CASE-003 现场观察） | Q-069 ~ Q-078 |
+| SUBD/PSUB2 在本 PDK 的层名与规则、两节点电位差、软连接是否有害（CASE-003 派生） | Q-079 ~ Q-084 |
 
 ## 本模块最容易踩的坑
 

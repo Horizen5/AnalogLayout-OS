@@ -127,6 +127,10 @@
 | Property Mismatch | — | 器件属性不匹配 | 提取属性（W/L、R、C、area/perimeter 等）与 source 不一致 |
 | Parameter Mismatch | — | 参数不匹配 | 更广义的模型 / 参数差异；**与 Property 的分界随工具与 rule file 而异**（Q-063） |
 | Density Fill | — | 密度填充 | 为 CMP 密度插入的图形；会改变寄生，填完必须回归 DRC/LVS/PEX |
+| Soft Connect / Soft Check | — | 软连接 / 软检查 | LVS 对阱、衬底等**高阻层**上连接的一种建模：两个 net 经高阻层相通，非低阻金属连接；是否算错误取决于规则与电位关系（见 04-15） |
+| SCONNECT | — | 软连接定义 | Calibre/SVRF 中定义软连接的命令；连接信息**单向**从上层传到下层，使不同 net 共享高阻阱/衬底时不互相污染（E4） |
+| Stamping Conflict | — | 打标冲突 | 多个 net 想给同一块高阻阱/衬底赋不同 net 名，工具无法确定归属而报错（E4） |
+| PSUB2 / SUBD | — | 衬底标识层 | foundry 定义的 **mark layer**：让 LVS 把包围区当成独立衬底节点、不再报 soft connect；**不是物理结构，不真的切断硅片**（E4，本项目命名待确认 → Q-080） |
 
 ---
 
@@ -202,3 +206,5 @@
 | **Label / 文字名 vs 实际 net 归属** | 文字写 `VSS` 不代表该图形连到 VSS；net 归属由几何 + connectivity 决定，以提取网表为准（见 05-12、CASE-003） |
 | **p-sub 全局节点 vs Nwell 局部岛** | p-sub 全片连续、天然共用；Nwell 是局部岛，才有"要不要合并"。把阱的合并判据套到衬底是层级错误（CASE-003 §3） |
 | **衬底/阱悬空 vs body 端子未接** | 整片浮空、单个阱浮空、单个器件 body 未连是三种失效，排查方向不同（04-12 §4.1、CASE-003 §4.2） |
+| **物理隔离 vs 验证层声明** | DNW/三阱靠反偏结**真的切断**衬底；SUBD/PSUB2 只是让 LVS 把区域当独立节点，**硅片仍连续**。LVS 过 ≠ 物理安全（见 04-15） |
+| **DNW 环 vs SUBD 标层** | 前者改物理、需 DNW 器件与反偏电位；后者改规则判断、用于电位恒等的域。有真实电位差时 SUBD 不能替代 DNW（04-15 §4.5） |

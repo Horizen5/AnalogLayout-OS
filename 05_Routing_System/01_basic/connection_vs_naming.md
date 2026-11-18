@@ -221,5 +221,6 @@ terminal "IN"  ── net "IN"  ──┐     ┌─ pin 图元（M1 drawing 上
 - 本库：[LSW 图层列表与显示/映射/定义的分界](../../01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md)
 - 本库：[不同电位的 DIFF](../../04_Layout_Optimization/03_isolation/diffusion_potential_isolation.md)（"图形相邻 ≠ 电气连接"在器件层的对应结论）
 - 本库：[GLOSSARY §G 操作术语 / §I 常见混淆对](../../GLOSSARY.md)｜[CASE-001](../../cases/CASE-001_mos_instance_grid.md)
-- 本库：[CASE-003 衬底悬空与共用](../../cases/CASE-003_substrate_floating_and_shared.md)（Label 显示名 ≠ net 归属的现场观察，🔴 未定位）
+- 本库：[CASE-003 衬底悬空与共用](../../cases/CASE-003_substrate_floating_and_shared.md)（Label 显示名 ≠ net 归属的现场观察）
+- 本库：[04-15 衬底隔离与 LVS 软连接](../../04_Layout_Optimization/03_isolation/substrate_isolation_soft_connect.md)（连通性在阱/衬底高阻层上的建模：软连接）
 - 外部：本项目 PDK 的 layer-purpose 表与布线规则章节（⚠️ 待补 → Q-004）
