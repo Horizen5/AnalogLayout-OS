@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|
 | [CASE-001](cases/CASE-001_mos_instance_grid.md) | MOS 实例坐标不在 0.005μm 格点，但 DRC 通过 | 01 / 07 / 09 | 中 | 🟡 分析中 | off-grid、instance origin、snap grid、mfg grid、批量对齐 |
 | [CASE-002](cases/CASE-002_gate_single_side_extension.md) | MOS PCell 的 Gate 单侧多出 0.001μm 延伸 | 01 / 09 | 中 | 🟡 分析中 | PCell、gate extension、1 DBU、非对称几何 |
-| [CASE-003](cases/CASE-003_substrate_floating_and_shared.md) | 衬底悬空与共用：Label 显示 VSS 却接到其他 net | 04 / 05 / 07 / 09 | 待评估 | 🔴 open | substrate/body、floating、tap、substrate sharing、label vs net |
+| [CASE-003](cases/CASE-003_substrate_floating_and_shared.md) | 衬底悬空与共用：Label 显示 VSS 却接到其他 net | 04 / 05 / 07 / 09 | 待评估 | 🟡 分析中 | substrate/body、floating、tap、DNW、SUBD/PSUB2、soft connect、substrate sharing |
 
 ---
 

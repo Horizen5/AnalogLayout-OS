@@ -95,6 +95,7 @@
 | 04-12 | **MOS 电容的 Nwell 电位隔离**（不同电位 Nwell 不得合并） | `03_isolation` | 🟡 draft → [nwell_potential_isolation.md](04_Layout_Optimization/03_isolation/nwell_potential_isolation.md) |
 | 04-13 | **不同电位的 DIFF**（DIFF/OD/Active、Implant、Well、STI 概念分界） | `03_isolation` | 🟡 draft → [diffusion_potential_isolation.md](04_Layout_Optimization/03_isolation/diffusion_potential_isolation.md) |
 | 04-14 | **电阻 Segment 与 Connection**（串并联等效、dummy 接法） | `01_devices` | 🟡 draft（PCell 语义未测 → Q-060）→ [resistor_segment_connection.md](04_Layout_Optimization/01_devices/resistor_segment_connection.md) |
+| 04-15 | **衬底隔离的两种层次与 LVS 软连接**（DNW 环 / SUBD·PSUB2 / Soft Connect） | `03_isolation` | 🟡 draft（本 PDK 层名与规则未验证 → Q-079 / Q-080）→ [substrate_isolation_soft_connect.md](04_Layout_Optimization/03_isolation/substrate_isolation_soft_connect.md) |
 
 ---
 
@@ -255,4 +256,4 @@
 |---|---|---|
 | [CASE-001](cases/CASE-001_mos_instance_grid.md) | MOS 实例坐标与 Grid（部分实例不在 0.005μm 格点） | 🟡 分析中 |
 | [CASE-002](cases/CASE-002_gate_single_side_extension.md) | MOS PCell Gate 单侧 0.001μm 延伸 | 🟡 分析中 |
-| [CASE-003](cases/CASE-003_substrate_floating_and_shared.md) | 衬底悬空与共用：Label 显示 VSS 却接到其他 net | 🔴 open |
+| [CASE-003](cases/CASE-003_substrate_floating_and_shared.md) | 衬底悬空与共用：Label 显示 VSS 却接到其他 net | 🟡 分析中 |
