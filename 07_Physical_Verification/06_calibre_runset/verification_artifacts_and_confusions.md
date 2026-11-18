@@ -10,7 +10,7 @@
 | 证据等级 | E3（概念辨析）／ E5（本项目具体配置，未验证） |
 | 验证日期 | 未验证（本篇是概念辨析，不是本环境跑批记录） |
 | 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)、[CASE-002](../../cases/CASE-002_gate_single_side_extension.md) |
-| 修改记录 | 2026-11-17 · 初稿 · 逐条辨析八组高频混淆对，明确"术语随工具/PDK 变化"的边界 |
+| 修改记录 | 2026-11-18 · §4.8 补一条边界：Mark Net 高亮是查看手段、非验证判据，其 Via Layers 配置不影响 LVS 提取 → [01-13](../../01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md)<br>2026-11-17 · 初稿 · 逐条辨析八组高频混淆对，明确"术语随工具/PDK 变化"的边界 |
 
 ## 1. 名称
 

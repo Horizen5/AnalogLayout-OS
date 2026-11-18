@@ -40,6 +40,7 @@
 | 01-10 | **坐标体系：Origin / DBU / Snap Grid / Manufacturing Grid** | `07_grid_and_coordinates` | 🟡 draft → [grid_fundamentals.md](01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md) |
 | 01-11 | Off-Grid 检查与坐标对齐方法 | `07_grid_and_coordinates` | 🟡 draft → 同文件 §7 |
 | 01-12 | **LSW 图层列表：Shift + 左键与 Layer Display / Mapping / Definition 的分界** | `01_shortcuts_mouse` | 🟡 draft（Shift 语义未复现 → Q-059）→ [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
+| 01-13 | **Mark Net 高亮与 Via Layers**（点不亮 M4 / 加孔规则 / shape 传播） | `08_connectivity_display` | 🟡 draft（"加孔"所指与本项目成因未确认 → Q-085~Q-089）→ [mark_net_via_layers.md](01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md) |
 
 ---
 

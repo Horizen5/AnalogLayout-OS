@@ -9,8 +9,8 @@
 | 证据来源 | 连通性与版图数据模型的通用概念（E3）；示意图为抽象几何示意，非本项目截图；本项目 layer/purpose 表与 pin 命名约定未取得 |
 | 证据等级 | E3（概念与几何判据）／ E5（本项目具体命名，未验证） |
 | 验证日期 | 未验证（概念层已核对；本环境的层名与 label 约定未查） |
-| 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)（abutment 被拉开导致连接变化）｜[CASE-003](../../cases/CASE-003_substrate_floating_and_shared.md)（衬底 Label 显示 VSS 却接到其他 net，现场观察未定位） |
-| 修改记录 | 2026-11-17 · 关联 CASE-003（衬底/tap 上 label 与 net 显示不一致的现场观察）；§8 增一条常见错误<br>2026-11-17 · 初稿 · 建立"连接 / 层 / 命名"三层分界，并补几何示意图 |
+| 相关案例 | [CASE-001](../../cases/CASE-001_mos_instance_grid.md)（abutment 被拉开导致连接变化）｜[CASE-003](../../cases/CASE-003_substrate_floating_and_shared.md)（衬底 Label 显示 VSS 却接到其他 net，现场观察未定位）｜现场观察"M4 点不亮"见 [01-13](../../01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md) |
+| 修改记录 | 2026-11-18 · 关联 01-13：本篇 §9 的"高亮 net 判连通"依赖 Mark Net 的 Via Layers 配置，缺规则会集体失灵；高亮是间接证据，判据仍是提取网表<br>2026-11-17 · 关联 CASE-003（衬底/tap 上 label 与 net 显示不一致的现场观察）；§8 增一条常见错误<br>2026-11-17 · 初稿 · 建立"连接 / 层 / 命名"三层分界，并补几何示意图 |
 
 ## 1. 名称
 

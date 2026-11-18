@@ -30,6 +30,7 @@
 
 - 🟡 [坐标与格点体系](07_grid_and_coordinates/grid_fundamentals.md)
 - 🟡 [LSW 图层列表：Shift + 左键与三个"层"概念的分界](01_shortcuts_mouse/lsw_layer_panel_shift_click.md)
+- 🟡 [Mark Net 高亮与 Via Layers：为什么"M4 点不亮"](08_connectivity_display/mark_net_via_layers.md)
 
 当前效率痛点（尚未成文，先在 Backlog 立项）：
 
@@ -47,6 +48,7 @@
 | `05_pcell_cdf_instance` | PCell 参数、CDF、instance transform |
 | `06_data_save_lock` | 保存策略、Close Data、`.cdslck` |
 | `07_grid_and_coordinates` | 格点、坐标、off-grid |
+| `08_connectivity_display` | Mark Net 高亮、Via Layers、net 追踪显示 |
 
 ## 与其他模块的边界
 
@@ -61,6 +63,7 @@
 | Virtuoso 具体版本（决定菜单路径） | Q-001 |
 | DBU 与 mfg grid 实际值 | Q-010 / Q-011 |
 | 当前 Snap Grid 设置来源 | Q-012 |
+| "加孔"所指（高亮规则 vs 版图几何）、本 PDK 连接定义、LVS 对照 | Q-085 ~ Q-089 |
 
 ## 本模块最容易踩的坑
 
@@ -68,3 +71,4 @@
 2. 用 Stretch 修实例偏移，把 PCell 改坏（见 CASE-001）
 3. 在别人打开的库上编辑，制造锁冲突
 4. 不同 transform 的器件直接叠图比较（见 CASE-002）
+5. 把"高亮点不亮"当"电气通断"——Mark Net 的 Via Layers 没配全时高亮会失灵（见 01-13）

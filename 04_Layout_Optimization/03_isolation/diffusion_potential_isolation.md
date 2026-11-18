@@ -10,7 +10,7 @@
 | 证据等级 | E3（概念、结构判据）／ E5（本工艺数值与失效阈值） |
 | 验证日期 | 未验证（原理层已核对，本 PDK 规则未查） |
 | 相关案例 | [CASE-003](../../cases/CASE-003_substrate_floating_and_shared.md)（衬底悬空与共用、Label 显示不一致的现场观察，🔴 未定位） |
-| 修改记录 | 2026-11-17 · 关联 CASE-003（"图形/文字 ≠ 电气连接"在衬底场景的现场观察）<br>2026-11-17 · 补 N+/P+ diffusion、Nwell/Pwell 与 DIFF 关系、§4.5 图形≠电气四条判据<br>2026-11-17 · 初稿 · 明确"阱隔离"与"有源区隔离"是两套不同判据 |
+| 修改记录 | 2026-11-18 · §4.2 的"高亮 net 判断连通"依赖 Mark Net 的 Via Layers 配置，跨层规则缺失会漏判 → [01-13](../../01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md)<br>2026-11-17 · 关联 CASE-003（"图形/文字 ≠ 电气连接"在衬底场景的现场观察）<br>2026-11-17 · 补 N+/P+ diffusion、Nwell/Pwell 与 DIFF 关系、§4.5 图形≠电气四条判据<br>2026-11-17 · 初稿 · 明确"阱隔离"与"有源区隔离"是两套不同判据 |
 
 ## 1. 名称
 
