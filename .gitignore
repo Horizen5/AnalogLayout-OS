@@ -54,3 +54,8 @@ pex_results/
 # Python / 脚本缓存
 __pycache__/
 *.pyc
+
+# VitePress
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
