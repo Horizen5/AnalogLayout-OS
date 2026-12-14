@@ -30,10 +30,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install VitePress
         run: npm install --no-audit --no-fund
-      - name: Debug VitePress Config & Build
+      - name: Debug VitePress Build Temp
         run: |
-          node --input-type=module -e "import { resolveConfig } from 'vitepress'; const c = await resolveConfig('.'); console.log('srcDir:', c.srcDir); console.log('tempDir:', c.tempDir); console.log('pages:', JSON.stringify(c.pages)); console.log('rewrites:', JSON.stringify(c.rewrites));"
-          npm run docs:build
+          node --input-type=module -e "import fs from 'node:fs'; import { build } from 'vitepress'; const origRm = fs.promises.rm; fs.promises.rm = async (p, o) => { if (String(p).includes('.temp') && fs.existsSync(p)) { console.log('TEMP FILES:', fs.readdirSync(p)); } return origRm.call(fs.promises, p, o); }; await build('.');"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
