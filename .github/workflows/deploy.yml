@@ -30,9 +30,22 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install VitePress
         run: npm install --no-audit --no-fund
-      - name: Debug VitePress Build Temp
+      - name: Inspect VitePress SSR build
         run: |
-          node --input-type=module -e "import fs from 'node:fs'; import { build } from 'vitepress'; const origRm = fs.promises.rm; fs.promises.rm = async (p, o) => { if (String(p).includes('.temp') && fs.existsSync(p)) { console.log('TEMP FILES:', fs.readdirSync(p)); } return origRm.call(fs.promises, p, o); }; await build('.');"
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            import { createRequire } from 'node:module';
+            const require = createRequire(import.meta.url);
+            const fse = require('fs-extra');
+            for (const fn of ['rmSync', 'rmdirSync']) {
+              const o = fs[fn];
+              fs[fn] = (...a) => { if (String(a[0]).includes('.temp') && fs.existsSync(a[0])) console.log('TEMP BEFORE', fn, fs.readdirSync(a[0])); return o.apply(fs, a); };
+            }
+            const oRem = fse.remove;
+            fse.remove = async (p, ...a) => { if (String(p).includes('.temp') && fs.existsSync(p)) console.log('TEMP BEFORE remove', fs.readdirSync(p)); return oRem.call(fse, p, ...a); };
+            const { build } = await import('vitepress');
+            await build('.');
+          "
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
