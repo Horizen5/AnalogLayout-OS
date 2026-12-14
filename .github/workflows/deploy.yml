@@ -31,7 +31,14 @@ jobs:
       - name: Install VitePress
         run: npm install --no-audit --no-fund
       - name: Build Wiki
-        run: npm run docs:build
+        run: |
+          if ! npm run docs:build; then
+            echo "=== .vitepress/.temp ==="
+            ls -la .vitepress/.temp || true
+            echo "=== head app.js ==="
+            head -n 80 .vitepress/.temp/app.js || true
+            exit 1
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
