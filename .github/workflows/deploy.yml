@@ -30,16 +30,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install VitePress
         run: npm install --no-audit --no-fund
-      - name: Inspect DEBUG=1 temp dir
-        run: |
-          DEBUG=1 npm run docs:build || true
-          echo "=== .vitepress/.temp ==="
-          ls -la .vitepress/.temp || true
-          echo "=== bundle rollupOptions ==="
-          sed -n '45270,45360p' node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
-          echo "=== grep renderPage ==="
-          grep -n -A 45 "async function renderPage(" node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js || true
-          exit 1
+      - name: Build Wiki
+        run: npm run docs:build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

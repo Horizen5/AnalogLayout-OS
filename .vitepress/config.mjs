@@ -58,11 +58,12 @@ function buildSidebar() {
       text: '总览与索引',
       collapsed: false,
       items: [
-        { text: '知识总索引 (INDEX)', link: '/INDEX' },
+        { text: '知识总索引 (INDEX)', link: '/catalog' },
         { text: '实战案例索引 (CASES)', link: '/CASES' },
         { text: '中英文术语表 (GLOSSARY)', link: '/GLOSSARY' },
         { text: '能力成长路线 (ROADMAP)', link: '/ROADMAP' },
         { text: '待确认问题账本', link: '/OPEN_QUESTIONS' },
+        { text: '项目定位与规范 (README)', link: '/about' },
         { text: '条目编写模板', link: '/docs/KNOWLEDGE_TEMPLATE' },
       ],
     },
@@ -103,8 +104,17 @@ export default defineConfig({
   description: '模拟 IC 版图工程知识百科 — Virtuoso / Calibre / 匹配与隔离 / 案例库',
   base: '/AnalogLayout-OS/',
   srcDir: '.',
-  // 排除根目录 README.md，避免与 index.md 同时映射到根路径 / 发生模块冲突
-  srcExclude: ['**/node_modules/**', 'README.md', 'NIGHTLY_REPORT.md', 'CONTRIBUTING.md'],
+  srcExclude: [
+    '**/node_modules/**',
+    'NIGHTLY_REPORT.md',
+    'CONTRIBUTING.md',
+    '11_Project_Logs/_TEMPLATE/**',
+  ],
+  rewrites: {
+    'docs/home.md': 'index.md',
+    'INDEX.md': 'catalog.md',
+    'README.md': 'about.md',
+  },
   cleanUrls: true,
   ignoreDeadLinks: true,
   lastUpdated: true,
@@ -118,7 +128,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '知识索引', link: '/INDEX' },
+      { text: '知识索引', link: '/catalog' },
       {
         text: '核心专题',
         items: [
@@ -134,8 +144,9 @@ export default defineConfig({
         text: '工具与词典',
         items: [
           { text: '中英文术语表', link: '/GLOSSARY' },
-          { text: '成长路线 L0→L5', link: '/ROADMAP' },
+          { text: '成长路线 L0->L5', link: '/ROADMAP' },
           { text: '待确认问题清单', link: '/OPEN_QUESTIONS' },
+          { text: '项目规范 README', link: '/about' },
         ],
       },
     ],

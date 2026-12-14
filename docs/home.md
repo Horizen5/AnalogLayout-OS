@@ -8,7 +8,7 @@ hero:
   actions:
     - theme: brand
       text: 浏览知识索引
-      link: /INDEX
+      link: /catalog
     - theme: alt
       text: 实战案例库
       link: /CASES
@@ -22,11 +22,11 @@ features:
   - title: 全站离线秒搜
     details: 支持中英文关键词瞬时全文检索，手机与桌面端均可直接定位条款、报错案例与 SKILL 实践。
   - title: 真实排查案例库
-    details: 按「现象 → 假设 → 验证 → 根因」沉淀真实版图疑难杂症（格点对齐、栅延伸、衬底悬空与软连接等）。
+    details: 按「现象 -> 假设 -> 验证 -> 根因」沉淀真实版图疑难杂症（格点对齐、栅延伸、衬底悬空与软连接等）。
   - title: 严格判据与去幻觉
     details: 区分通用物理原理、工具版本行为与 PDK 工艺规则，明确标注待确认边界，不把单个项目经验当成铁律。
   - title: 术语对照与成长路线
-    details: 内置中英文版图专业术语表与 L0→L5 能力成长路线图，方便新人快速对齐交付标准。
+    details: 内置中英文版图专业术语表与 L0->L5 能力成长路线图，方便新人快速对齐交付标准。
   - title: 开放协作 · CC BY 4.0
     details: 完全去敏，无任何晶圆厂专有 PDK 机密；新增 Markdown 笔记后推送即自动更新网站。
 ---
