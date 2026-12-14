@@ -30,13 +30,13 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install VitePress
         run: npm install --no-audit --no-fund
-      - name: Inspect BUNDLE_ONLY temp dir
+      - name: Inspect renderPage & bundle
         run: |
-          BUNDLE_ONLY=1 npm run docs:build
-          echo "=== .vitepress/.temp ==="
-          find .vitepress/.temp -maxdepth 3
-          echo "=== chunk-D3CUZ4fa renderPage ==="
-          sed -n '49605,49690p' node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
+          sed -n '49605,49720p' node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js
+          echo "=== bundle function ==="
+          grep -n -C 25 "async function bundle(" node_modules/vitepress/dist/node/chunk-*.js || true
+          echo "=== entryFileNames ==="
+          grep -n -C 8 "entryFileNames\|sanitizeFileName\|pathToFile\|\.md\.js" node_modules/vitepress/dist/node/chunk-*.js | head -n 80 || true
           exit 1
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
