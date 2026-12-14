@@ -1,0 +1,6 @@
+/* 防止移动端打开「本页目录」下拉列表时滚动穿透到下方正文 */
+.VPLocalNavOutlineDropdown .items {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
