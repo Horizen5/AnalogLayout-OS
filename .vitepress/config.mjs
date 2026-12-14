@@ -21,6 +21,20 @@ const MODULE_DIRS = [
   ['13_TOP_Integration', '13 · 芯片级顶层集成'],
 ]
 
+function buildRewrites() {
+  const map = {
+    'docs/home.md': 'index.md',
+    'INDEX.md': 'catalog.md',
+    'README.md': 'about.md',
+  }
+  for (const [dir] of MODULE_DIRS) {
+    if (fs.existsSync(path.join(ROOT, dir, 'README.md'))) {
+      map[`${dir}/README.md`] = `${dir}/index.md`
+    }
+  }
+  return map
+}
+
 function readTitle(filePath, fallback) {
   try {
     const raw = fs.readFileSync(filePath, 'utf-8')
@@ -110,11 +124,7 @@ export default defineConfig({
     'CONTRIBUTING.md',
     '11_Project_Logs/_TEMPLATE/**',
   ],
-  rewrites: {
-    'docs/home.md': 'index.md',
-    'INDEX.md': 'catalog.md',
-    'README.md': 'about.md',
-  },
+  rewrites: buildRewrites(),
   cleanUrls: true,
   ignoreDeadLinks: true,
   lastUpdated: true,
