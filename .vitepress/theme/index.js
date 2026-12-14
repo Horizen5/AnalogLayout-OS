@@ -1,4 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
+import Layout from './Layout.vue'
 import './custom.css'
 
 function installOutlineScrollGuard() {
@@ -59,6 +60,7 @@ function installOutlineScrollGuard() {
 
 export default {
   extends: DefaultTheme,
+  Layout,
   enhanceApp() {
     installOutlineScrollGuard()
   },
