@@ -82,7 +82,7 @@ function buildSidebar() {
     if (!fs.existsSync(dirAbs)) continue
     const subItems = []
     if (fs.existsSync(path.join(dirAbs, 'README.md'))) {
-      subItems.push({ text: '模块概览', link: `/${dir}/README` })
+      subItems.push({ text: '模块概览', link: `/${dir}/` })
     }
     subItems.push(...collectMarkdown(dirAbs, `/${dir}`))
     if (subItems.length) {
@@ -103,10 +103,17 @@ export default defineConfig({
   description: '模拟 IC 版图工程知识百科 — Virtuoso / Calibre / 匹配与隔离 / 案例库',
   base: '/AnalogLayout-OS/',
   srcDir: '.',
-  srcExclude: ['**/node_modules/**', 'NIGHTLY_REPORT.md', 'CONTRIBUTING.md'],
+  // 排除根目录 README.md，避免与 index.md 同时映射到根路径 / 发生模块冲突
+  srcExclude: ['**/node_modules/**', 'README.md', 'NIGHTLY_REPORT.md', 'CONTRIBUTING.md'],
   cleanUrls: true,
   ignoreDeadLinks: true,
   lastUpdated: true,
+
+  markdown: {
+    languageAlias: {
+      skill: 'lisp',
+    },
+  },
 
   themeConfig: {
     nav: [
@@ -115,11 +122,11 @@ export default defineConfig({
       {
         text: '核心专题',
         items: [
-          { text: '01 · Virtuoso 操作', link: '/01_Virtuoso_Operations/README' },
-          { text: '04 · 匹配与隔离优化', link: '/04_Layout_Optimization/README' },
-          { text: '05 · 布线系统', link: '/05_Routing_System/README' },
-          { text: '07 · 物理验证 (DRC/LVS)', link: '/07_Physical_Verification/README' },
-          { text: '13 · 芯片顶层集成', link: '/13_TOP_Integration/README' },
+          { text: '01 · Virtuoso 操作', link: '/01_Virtuoso_Operations/' },
+          { text: '04 · 匹配与隔离优化', link: '/04_Layout_Optimization/' },
+          { text: '05 · 布线系统', link: '/05_Routing_System/' },
+          { text: '07 · 物理验证 (DRC/LVS)', link: '/07_Physical_Verification/' },
+          { text: '13 · 芯片顶层集成', link: '/13_TOP_Integration/' },
         ],
       },
       { text: '案例库', link: '/CASES' },
