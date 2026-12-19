@@ -1,10 +1,12 @@
 <script setup>
-import { useRoute } from 'vitepress'
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useData, useRoute } from 'vitepress'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const route = useRoute()
+const { lang: vpLang } = useData()
 const hasCollapsible = ref(false)
 const isAllExpanded = ref(false)
+const lang = computed(() => (vpLang.value.startsWith('en') || route.path.includes('/en/') || route.path.endsWith('/en') ? 'en' : 'zh'))
 
 let observer = null
 
@@ -83,7 +85,11 @@ watch(
       type="button"
       class="vp-sidebar-toggle-btn"
       :aria-expanded="isAllExpanded"
-      :title="isAllExpanded ? '收起全部目录分组' : '展开全部目录分组'"
+      :title="
+        lang === 'en'
+          ? (isAllExpanded ? 'Collapse all sidebar groups' : 'Expand all sidebar groups')
+          : (isAllExpanded ? '收起全部目录分组' : '展开全部目录分组')
+      "
       @click="toggleAll"
     >
       <svg
@@ -114,33 +120,55 @@ watch(
         <path d="m7 20 5-5 5 5" />
         <path d="m7 4 5 5 5-5" />
       </svg>
-      <span>{{ isAllExpanded ? '全部收起' : '全部展开' }}</span>
+      <span>{{
+        lang === 'en'
+          ? (isAllExpanded ? 'Collapse All' : 'Expand All')
+          : (isAllExpanded ? '全部收起' : '全部展开')
+      }}</span>
     </button>
   </div>
 </template>
 
 <style scoped>
+/* 吸顶固定在左侧边栏顶部，确保往下滚动目录时不会滚出视口消失 */
 .vp-sidebar-toggle-wrap {
+  position: sticky;
+  top: -32px;
+  z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 4px 0 10px;
-  margin-bottom: 8px;
+  justify-content: center;
+  width: calc(100% + 8px);
+  margin: -12px -4px 4px;
+  padding: 12px 4px;
+  background-color: var(--vp-sidebar-bg-color);
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
+@media (min-width: 960px) {
+  .vp-sidebar-toggle-wrap {
+    top: 0;
+    width: calc(var(--vp-sidebar-width) - 56px);
+    margin: 0 -4px 4px;
+    padding: 12px 4px;
+  }
+}
+
 .vp-sidebar-toggle-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
   background-color: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1;
   cursor: pointer;
   transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   -webkit-tap-highlight-color: transparent;
@@ -150,6 +178,15 @@ watch(
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
   background-color: var(--vp-c-bg-elv);
+}
+
+.vp-sidebar-toggle-btn:focus {
+  outline: none;
+}
+
+.vp-sidebar-toggle-btn:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
 }
 
 .vp-sidebar-toggle-icon {

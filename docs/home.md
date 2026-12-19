@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "AnalogLayout OS"
-  text: "模拟 IC 版图工程百科"
+  text: "模拟 IC 版图文档与笔记"
   tagline: "Virtuoso 操作体系 · 匹配与隔离原理 · Calibre DRC/LVS · 真实流片排查案例"
   actions:
     - theme: brand
@@ -19,8 +19,8 @@ hero:
 features:
   - title: 模块化工程体系
     details: 涵盖 Virtuoso 操作、器件与匹配优化、隔离结构、布线系统、高电流 IR/EM、物理验证与顶层集成 13 大核心板块。
-  - title: 全站离线秒搜
-    details: 支持中英文关键词瞬时全文检索，手机与桌面端均可直接定位条款、报错案例与 SKILL 实践。
+  - title: 全站本地快搜
+    details: 支持中英文关键词本地全文检索，手机与桌面端均可直接定位条目、排查案例与 SKILL 笔记。
   - title: 真实排查案例库
     details: 按「现象 -> 假设 -> 验证 -> 根因」沉淀真实版图疑难杂症（格点对齐、栅延伸、衬底悬空与软连接等）。
   - title: 严格判据与去幻觉

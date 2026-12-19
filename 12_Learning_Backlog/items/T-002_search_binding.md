@@ -99,3 +99,13 @@ Virtuoso 的 Search 类命令通常支持按以下维度查找对象（⚠️ �
 | Shift+S 在本机实际绑定 | Q-041 |
 | Search 命令的确切入口与字段 | 待实测 |
 | 公司是否有键位规范 | Q-030 |
+
+---
+
+## 7. IC618 官方默认样本实测结论（2026-12-19）
+
+已直接读取本机 IC618 虚拟机官方样本文件（证据等级 `E1`）：
+- **Layout**（`/opt/eda/cadence/IC618/tools/dfII/samples/local/leBindKeys.il`）：`Shift+S` → **`leHiSearch()`**（版图搜索）
+- **Schematics / Symbol**（`/opt/eda/cadence/IC618/tools/dfII/samples/local/schBindKeys.il`）：`Shift+S` → **`_schHiSave()`**（保存）
+
+完整实测常用键位对照表见：[IC618 官方默认快捷键实测核验表](../../01_Virtuoso_Operations/01_shortcuts_mouse/ic618_verified_bindkeys.md)。

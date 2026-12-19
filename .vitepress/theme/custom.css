@@ -4,3 +4,31 @@
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
+
+/* 防止侧边栏在展开/收起出现滚动条时内容左右跳动 */
+.VPSidebar {
+  scrollbar-gutter: stable;
+}
+
+/* 修复右侧「本页目录」长标题被右侧截断/省略号缩略的问题 */
+.VPDocAsideOutline .outline-link {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word;
+  line-height: 1.45 !important;
+  padding: 5px 0;
+  font-size: 13px !important;
+}
+
+.VPDocOutlineItem.nested {
+  padding-right: 0 !important;
+  padding-left: 12px !important;
+}
+
+@media (min-width: 1280px) {
+  .VPDoc .aside {
+    max-width: 288px !important;
+    padding-left: 24px !important;
+  }
+}

@@ -1,5 +1,10 @@
 <script setup>
+import { useData, useRoute } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+
+const route = useRoute()
+const { lang: vpLang } = useData()
+const isEn = computed(() => vpLang.value.startsWith('en') || route.path.includes('/en/') || route.path.endsWith('/en'))
 
 const THRESHOLD = 200
 const RADIUS = 20
@@ -64,8 +69,8 @@ onUnmounted(() => {
       v-show="show"
       type="button"
       class="vp-back-to-top"
-      aria-label="回到顶部"
-      title="回到顶部"
+      :aria-label="isEn ? 'Back to top' : '回到顶部'"
+      :title="isEn ? 'Back to top' : '回到顶部'"
       @click="scrollToTop"
     >
       <svg class="vp-back-to-top-ring" viewBox="0 0 44 44" aria-hidden="true">
