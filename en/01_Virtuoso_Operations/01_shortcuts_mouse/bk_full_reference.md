@@ -13,7 +13,11 @@
 
 This page unifies **IC6.1.8 default bindkeys** and a production-exported **`bk.il` (802 bindings across 21 contexts)**. Watch out for three pitfalls: **`F3` overridden by custom scripts (breaking option forms)**, **`Shift+S` having opposite meanings in Layout vs. Schematics vs. Palette**, and **external custom SKILL procs that fail if imported standalone**.
 
-## 2. Interactive Bindkey Explorer
+## 2. Interactive Full Keyboard Map (Fullscreen, Import `bk.il`, Bottom Popup & Right Inspector)
+
+<VisualKeyboard />
+
+## 3. Table Bindkey Explorer
 
 <BindkeyExplorer />
 

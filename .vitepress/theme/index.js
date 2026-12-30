@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import BindkeyExplorer from './components/BindkeyExplorer.vue'
+import VisualKeyboard from './components/VisualKeyboard.vue'
 import './custom.css'
 
 function installOutlineScrollGuard() {
@@ -64,6 +65,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component('BindkeyExplorer', BindkeyExplorer)
+    app.component('VisualKeyboard', VisualKeyboard)
     installOutlineScrollGuard()
   },
 }

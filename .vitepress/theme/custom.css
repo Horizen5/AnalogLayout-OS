@@ -32,3 +32,10 @@
     padding-left: 24px !important;
   }
 }
+
+/* 防止文档元信息表等两列表格左侧标签列被挤压成竖排 */
+.vp-doc table th:first-child,
+.vp-doc table td:first-child {
+  white-space: nowrap;
+  min-width: 92px;
+}
