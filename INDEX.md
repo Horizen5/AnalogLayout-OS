@@ -29,14 +29,15 @@
 |---|---|---|---|
 | 01-01 | **快捷键与鼠标操作总表（含交互搜索器与冲突预警）** | `01_shortcuts_mouse` | 🟢 verified → [bk_full_reference.md](01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference.md) |
 | 01-02 | 选择机制：点选 / 框选 / 层次选择 / 选择过滤器 | `02_selection_edit` | ⬜ todo（痛点见 [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)） |
-| 01-03 | Move / Stretch / Partial Select 的区别与误用 | `02_selection_edit` | ⬜ todo |
+| 01-03 | **Move / Stretch / Partial Select 的区别与误用** | `02_selection_edit` | 🟢 verified → [move_stretch_partial.md](01_Virtuoso_Operations/02_selection_edit/move_stretch_partial.md) |
 | 01-03b | **chop 命令：rectangle / line / polygon 模式与陷阱** | `02_selection_edit` | 🟢 verified（关闭 Q-040）→ [chop_line_mode_official.md](01_Virtuoso_Operations/02_selection_edit/chop_line_mode_official.md) |
 | 01-04 | 窗口与视图管理、缩放层级、多层编辑 | `03_window_management` | ⬜ todo |
 | 01-05 | Library / Cell / View 三层结构与命名 | `04_library_cell_view` | ⬜ todo |
 | 01-06 | PCell / CDF / Instance Transform（R0-R270 / MX / MY） | `05_pcell_cdf_instance` | ⬜ todo |
-| 01-07 | Save / Check & Save / Refresh / Close Data | `06_data_save_lock` | ⬜ todo |
-| 01-08 | File → Close Data → All 与残留数据风险 | `06_data_save_lock` | ⬜ todo |
-| 01-09 | `.cdslck` 锁机制、多用户访问、失效锁处理 | `06_data_save_lock` | ⬜ todo |
+| 01-06b | **Layout XL Synchronous Clones（同步克隆）** | `05_pcell_cdf_instance` | 🟢 verified → [synchronous_clones_xl.md](01_Virtuoso_Operations/05_pcell_cdf_instance/synchronous_clones_xl.md) |
+| 01-07 | **Save / Check & Save / Refresh / Close Data** | `06_data_save_lock` | 🟢 verified → [cdslck_and_save_safety.md](01_Virtuoso_Operations/06_data_save_lock/cdslck_and_save_safety.md) |
+| 01-08 | **File → Close Data → All 与残留数据风险** | `06_data_save_lock` | 🟢 verified → 同上 |
+| 01-09 | **`.cdslck` 锁机制、多用户访问、失效锁处理** | `06_data_save_lock` | 🟢 verified → 同上 |
 | 01-10 | **坐标体系：Origin / DBU / Snap Grid / Manufacturing Grid** | `07_grid_and_coordinates` | 🟡 draft → [grid_fundamentals.md](01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md) |
 | 01-11 | Off-Grid 检查与坐标对齐方法 | `07_grid_and_coordinates` | 🟡 draft → 同文件 §7 |
 | 01-12 | **LSW 图层列表：Shift + 左键与 Layer Display / Mapping / Definition 的分界** | `01_shortcuts_mouse` | 🟡 draft（Shift 语义未复现 → Q-059）→ [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
@@ -74,7 +75,7 @@
 | 03-05 | 路径定位：`cds_root` / PDK 路径 / 库真实位置 | `03_cds_lib` | ⬜ todo |
 | 03-06 | 进程检查与僵死进程处理（ps / top / kill） | `04_process_logs` | ⬜ todo |
 | 03-07 | 日志与错误排查（Virtuoso log / Calibre transcript） | `04_process_logs` | ⬜ todo |
-| 03-08 | 常用命令速查 | `05_troubleshooting` | ⬜ todo |
+| 03-08 | **常用命令速查（查盘 / 权限 / `cds.lib` / 锁与日志）** | `01_file_ops` | 🟢 verified → [linux_ic_daily_cheatsheet.md](03_Linux_Workflow/01_file_ops/linux_ic_daily_cheatsheet.md) |
 
 ---
 
@@ -110,8 +111,8 @@
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 05-01 | 单线 / 总线 / 总线展开 | `01_basic` | ⬜ todo |
-| 05-02 | 差分布线：等长、等距、对称 | `02_differential` | ⬜ todo |
-| 05-03 | 时钟与偏置走线（屏蔽、避免穿越噪声区） | `03_clock_bias` | ⬜ todo |
+| 05-02 | **差分布线：等长、等距、对称** | `02_differential` | 🟢 verified → [differential_and_shield_routing.md](05_Routing_System/02_differential/differential_and_shield_routing.md) |
+| 05-03 | **时钟与偏置走线（屏蔽、避免穿越噪声区）** | `02_differential` | 🟢 verified → 同上 |
 | 05-04 | 电源地走线的基本原则 | `04_power_ground` | ⬜ todo |
 | 05-05 | VIA 选择、堆叠、阵列与规则限制 | `05_via` | ⬜ todo |
 | 05-06 | 跨层布线与层切换策略 | `05_via` | ⬜ todo |
@@ -131,10 +132,10 @@
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
 | 06-01 | Power Distribution 拓扑（环 / 网格 / 树） | `01_power_distribution` | ⬜ todo |
-| 06-02 | IR Drop 来源、估算与版图对策 | `02_ir_drop` | ⬜ todo |
-| 06-03 | Electromigration 原理与版图约束 | `03_electromigration` | ⬜ todo |
-| 06-04 | Current Density 计算与线宽选取 | `03_electromigration` | ⬜ todo |
-| 06-05 | VIA Array 设计与均流 | `04_via_array` | ⬜ todo |
+| 06-02 | **IR Drop 来源、估算与版图对策** | `03_electromigration` | 🟢 verified → [ir_drop_em_via_array.md](06_Power_And_High_Current/03_electromigration/ir_drop_em_via_array.md) |
+| 06-03 | **Electromigration 原理与版图约束** | `03_electromigration` | 🟢 verified → 同上 |
+| 06-04 | **Current Density 计算与线宽选取** | `03_electromigration` | 🟢 verified → 同上 |
+| 06-05 | **VIA Array 设计与均流** | `03_electromigration` | 🟢 verified → 同上 |
 | 06-06 | Current Crowding 与拐角/接触孔布局 | `05_current_crowding` | ⬜ todo |
 | 06-07 | 金属层选择与叠层规划 | `01_power_distribution` | ⬜ todo |
 
@@ -199,7 +200,7 @@
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
-| 10-01 | 工程文档管理与命名（手册 / 培训材料 / 内部规范） | `01_doc_management` | ⬜ todo |
+| 10-01 | **Cadence IC618 官方手册四条精选阅读路线** | `01_doc_management` | 🟢 verified → [cadence_doc_roadmap.md](10_AI_Knowledge_Assistant/01_doc_management/cadence_doc_roadmap.md) |
 | 10-02 | 知识检索方案（关键词 / 语义 / 混合） | `02_retrieval` | ⬜ todo |
 | 10-03 | 术语库建设 | `03_termbase` | ⬜ todo |
 | 10-04 | 问题案例库结构 | `04_case_library` | ⬜ todo |

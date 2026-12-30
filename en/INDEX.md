@@ -29,14 +29,15 @@
 |---|---|---|---|
 | 01-01 | **Master table of shortcuts & interactive explorer** | `01_shortcuts_mouse` | 🟢 verified → [bk_full_reference.md](01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference.md) |
 | 01-02 | Selection mechanics: point / box / hierarchy selection / selection filters | `02_selection_edit` | ⬜ todo (pain point see [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)) |
-| 01-03 | Differences and misuse of Move / Stretch / Partial Select | `02_selection_edit` | ⬜ todo |
+| 01-03 | **Differences and misuse of Move / Stretch / Partial Select** | `02_selection_edit` | 🟢 verified → [move_stretch_partial.md](01_Virtuoso_Operations/02_selection_edit/move_stretch_partial.md) |
 | 01-03b | **`chop` command: rectangle / line / polygon modes & pitfalls** | `02_selection_edit` | 🟢 verified (closes Q-040) → [chop_line_mode_official.md](01_Virtuoso_Operations/02_selection_edit/chop_line_mode_official.md) |
 | 01-04 | Window and view management, zoom hierarchy, multi-layer editing | `03_window_management` | ⬜ todo |
 | 01-05 | Library / Cell / View three-tier structure and naming | `04_library_cell_view` | ⬜ todo |
 | 01-06 | PCell / CDF / Instance Transform (R0-R270 / MX / MY) | `05_pcell_cdf_instance` | ⬜ todo |
-| 01-07 | Save / Check & Save / Refresh / Close Data | `06_data_save_lock` | ⬜ todo |
-| 01-08 | `File → Close Data → All` and residual data risks | `06_data_save_lock` | ⬜ todo |
-| 01-09 | `.cdslck` lock mechanism, multi-user access, stale lock handling | `06_data_save_lock` | ⬜ todo |
+| 01-06b | **Layout XL Synchronous Clones** | `05_pcell_cdf_instance` | 🟢 verified → [synchronous_clones_xl.md](01_Virtuoso_Operations/05_pcell_cdf_instance/synchronous_clones_xl.md) |
+| 01-07 | **Save / Check & Save / Refresh / Close Data** | `06_data_save_lock` | 🟢 verified → [cdslck_and_save_safety.md](01_Virtuoso_Operations/06_data_save_lock/cdslck_and_save_safety.md) |
+| 01-08 | **`File → Close Data → All` and residual data risks** | `06_data_save_lock` | 🟢 verified → Same file |
+| 01-09 | **`.cdslck` lock mechanism, multi-user access, stale lock handling** | `06_data_save_lock` | 🟢 verified → Same file |
 | 01-10 | **Coordinate System: Origin / DBU / Snap Grid / Manufacturing Grid** | `07_grid_and_coordinates` | 🟡 draft → [grid_fundamentals.md](01_Virtuoso_Operations/07_grid_and_coordinates/grid_fundamentals.md) |
 | 01-11 | Off-Grid checking and coordinate alignment methods | `07_grid_and_coordinates` | 🟡 draft → Same file §7 |
 | 01-12 | **LSW Layer List: Shift + Left-Click and Boundaries Between Layer Display / Mapping / Definition** | `01_shortcuts_mouse` | 🟡 draft (Shift semantics not reproduced → Q-059) → [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
@@ -74,7 +75,7 @@
 | 03-05 | Path resolution: `cds_root` / PDK paths / actual library locations | `03_cds_lib` | ⬜ todo |
 | 03-06 | Process inspection and hung process handling (`ps` / `top` / `kill`) | `04_process_logs` | ⬜ todo |
 | 03-07 | Log and error troubleshooting (Virtuoso log / Calibre transcript) | `04_process_logs` | ⬜ todo |
-| 03-08 | Common command quick reference | `05_troubleshooting` | ⬜ todo |
+| 03-08 | **Common command quick reference** | `01_file_ops` | 🟢 verified → [linux_ic_daily_cheatsheet.md](03_Linux_Workflow/01_file_ops/linux_ic_daily_cheatsheet.md) |
 
 ---
 
@@ -110,8 +111,8 @@
 | # | Entry | Subdirectory | Status |
 |---|---|---|---|
 | 05-01 | Single net / bus / bus expansion | `01_basic` | ⬜ todo |
-| 05-02 | Differential routing: equal length, equal spacing, symmetry | `02_differential` | ⬜ todo |
-| 05-03 | Clock and bias routing (shielding, avoiding noisy regions) | `03_clock_bias` | ⬜ todo |
+| 05-02 | **Differential routing: equal length, equal spacing, symmetry** | `02_differential` | 🟢 verified → [differential_and_shield_routing.md](05_Routing_System/02_differential/differential_and_shield_routing.md) |
+| 05-03 | **Clock and bias routing (shielding, avoiding noisy regions)** | `02_differential` | 🟢 verified → Same file |
 | 05-04 | Fundamental principles of power and ground routing | `04_power_ground` | ⬜ todo |
 | 05-05 | VIA selection, stacking, arrays, and rule constraints | `05_via` | ⬜ todo |
 | 05-06 | Cross-layer routing and layer-switching strategies | `05_via` | ⬜ todo |
@@ -131,10 +132,10 @@
 | # | Entry | Subdirectory | Status |
 |---|---|---|---|
 | 06-01 | Power Distribution topologies (ring / mesh / tree) | `01_power_distribution` | ⬜ todo |
-| 06-02 | IR Drop sources, estimation, and layout countermeasures | `02_ir_drop` | ⬜ todo |
-| 06-03 | Electromigration principles and layout constraints | `03_electromigration` | ⬜ todo |
-| 06-04 | Current Density calculation and metal width selection | `03_electromigration` | ⬜ todo |
-| 06-05 | VIA Array design and current sharing | `04_via_array` | ⬜ todo |
+| 06-02 | **IR Drop sources, estimation, and layout countermeasures** | `03_electromigration` | 🟢 verified → [ir_drop_em_via_array.md](06_Power_And_High_Current/03_electromigration/ir_drop_em_via_array.md) |
+| 06-03 | **Electromigration principles and layout constraints** | `03_electromigration` | 🟢 verified → Same file |
+| 06-04 | **Current Density calculation and metal width selection** | `03_electromigration` | 🟢 verified → Same file |
+| 06-05 | **VIA Array design and current sharing** | `03_electromigration` | 🟢 verified → Same file |
 | 06-06 | Current Crowding and corner/contact layout | `05_current_crowding` | ⬜ todo |
 | 06-07 | Metal layer selection and stack-up planning | `01_power_distribution` | ⬜ todo |
 
@@ -199,7 +200,7 @@
 
 | # | Entry | Subdirectory | Status |
 |---|---|---|---|
-| 10-01 | Engineering document management and naming (manuals / training materials / internal standards) | `01_doc_management` | ⬜ todo |
+| 10-01 | **Cadence IC618 Official Manuals: Four Reading Tracks** | `01_doc_management` | 🟢 verified → [cadence_doc_roadmap.md](10_AI_Knowledge_Assistant/01_doc_management/cadence_doc_roadmap.md) |
 | 10-02 | Knowledge retrieval strategies (keyword / semantic / hybrid) | `02_retrieval` | ⬜ todo |
 | 10-03 | Terminology base construction | `03_termbase` | ⬜ todo |
 | 10-04 | Issue case library structure | `04_case_library` | ⬜ todo |
