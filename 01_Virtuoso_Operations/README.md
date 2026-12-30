@@ -28,6 +28,10 @@
 
 完整清单见 [INDEX.md](../INDEX.md#01_virtuoso_operations--操作体系)。已建：
 
+- 🟢 [IC618 快捷键总表、交互速查与冲突预警](01_shortcuts_mouse/bk_full_reference.md)
+- 🟢 [Chop 裁剪命令：Rectangle / Line / Polygon 模式与陷阱](02_selection_edit/chop_line_mode_official.md)（已关闭 Q-040）
+- 🟢 [VLS L 官方 FAQ 与 DRD 编辑效率精华](01_shortcuts_mouse/vls_l_faq_and_drd_tips.md)
+- 🟢 [Virtuoso 原理图编辑器（VSE）效率技巧速查](01_shortcuts_mouse/schematic_productivity_shortcuts.md)
 - 🟡 [坐标与格点体系](07_grid_and_coordinates/grid_fundamentals.md)
 - 🟡 [LSW 图层列表：Shift + 左键与三个"层"概念的分界](01_shortcuts_mouse/lsw_layer_panel_shift_click.md)
 - 🟡 [Mark Net 高亮与 Via Layers：为什么"M4 点不亮"](08_connectivity_display/mark_net_via_layers.md)

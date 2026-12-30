@@ -27,10 +27,10 @@
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
-| 01-01 | 快捷键与鼠标操作总表 | `01_shortcuts_mouse` | ⬜ todo（痛点见 [T-002](12_Learning_Backlog/items/T-002_search_binding.md)） |
+| 01-01 | **快捷键与鼠标操作总表（含交互搜索器与冲突预警）** | `01_shortcuts_mouse` | 🟢 verified → [bk_full_reference.md](01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference.md) |
 | 01-02 | 选择机制：点选 / 框选 / 层次选择 / 选择过滤器 | `02_selection_edit` | ⬜ todo（痛点见 [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)） |
 | 01-03 | Move / Stretch / Partial Select 的区别与误用 | `02_selection_edit` | ⬜ todo |
-| 01-03b | chop 命令：wire mode / line mode，一次切断多根 | `02_selection_edit` | ⬜ todo（见 [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)） |
+| 01-03b | **chop 命令：rectangle / line / polygon 模式与陷阱** | `02_selection_edit` | 🟢 verified（关闭 Q-040）→ [chop_line_mode_official.md](01_Virtuoso_Operations/02_selection_edit/chop_line_mode_official.md) |
 | 01-04 | 窗口与视图管理、缩放层级、多层编辑 | `03_window_management` | ⬜ todo |
 | 01-05 | Library / Cell / View 三层结构与命名 | `04_library_cell_view` | ⬜ todo |
 | 01-06 | PCell / CDF / Instance Transform（R0-R270 / MX / MY） | `05_pcell_cdf_instance` | ⬜ todo |
@@ -41,6 +41,8 @@
 | 01-11 | Off-Grid 检查与坐标对齐方法 | `07_grid_and_coordinates` | 🟡 draft → 同文件 §7 |
 | 01-12 | **LSW 图层列表：Shift + 左键与 Layer Display / Mapping / Definition 的分界** | `01_shortcuts_mouse` | 🟡 draft（Shift 语义未复现 → Q-059）→ [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
 | 01-13 | **Mark Net 高亮与 Via Layers**（点不亮 M4 / 加孔规则 / shape 传播） | `08_connectivity_display` | 🟡 draft（"加孔"所指与本项目成因未确认 → Q-085~Q-089）→ [mark_net_via_layers.md](01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md) |
+| 01-14 | **VLS L 官方 FAQ 与 DRD 编辑效率精华**（`.cdsenv` / Enforce·Notify·Compactor） | `01_shortcuts_mouse` | 🟢 verified → [vls_l_faq_and_drd_tips.md](01_Virtuoso_Operations/01_shortcuts_mouse/vls_l_faq_and_drd_tips.md) |
+| 01-15 | **原理图编辑器（VSE）效率技巧速查**（拖拽手势 / Probes / 自动保存） | `01_shortcuts_mouse` | 🟢 verified → [schematic_productivity_shortcuts.md](01_Virtuoso_Operations/01_shortcuts_mouse/schematic_productivity_shortcuts.md) |
 
 ---
 
@@ -85,11 +87,12 @@
 | 04-01 | MOS 版图：源漏共用、AABB、叉指、W/L 与 finger 换算 | `01_devices` | ⬜ todo |
 | 04-02 | BJT / 电阻 / 电容的版图要点与常见结构 | `01_devices` | ⬜ todo |
 | 04-03 | Finger / Multiplier / Dummy 的取舍 | `01_devices` | ⬜ todo |
-| 04-04 | **Common Centroid 共质心** | `02_matching` | ⬜ todo |
-| 04-05 | **Interdigitation 交叉指状排布** | `02_matching` | ⬜ todo |
-| 04-06 | 差分对匹配（含走线对称性） | `02_matching` | ⬜ todo |
-| 04-07 | 电流镜匹配 | `02_matching` | ⬜ todo |
+| 04-04 | **Common Centroid 共质心** | `02_matching` | 🟢 verified → [common_centroid_and_interdigitation.md](04_Layout_Optimization/02_matching/common_centroid_and_interdigitation.md) |
+| 04-05 | **Interdigitation 交叉指状排布** | `02_matching` | 🟢 verified → 同上 |
+| 04-06 | **差分对匹配（含走线对称性）** | `02_matching` | 🟢 verified → [differential_pair_and_current_mirror.md](04_Layout_Optimization/02_matching/differential_pair_and_current_mirror.md) |
+| 04-07 | **电流镜匹配** | `02_matching` | 🟢 verified → 同上 |
 | 04-08 | Guard Ring / Well Tap / 深 N 阱隔离 | `03_isolation` | ⬜ todo |
+| 04-08b | **Fluid Guard Ring（FGR）官方 FAQ 与避坑指南** | `03_isolation` | 🟢 verified → [fluid_guard_ring_faq.md](04_Layout_Optimization/03_isolation/fluid_guard_ring_faq.md) |
 | 04-09 | 器件隔离与噪声分区（模拟/数字/射频） | `03_isolation` | ⬜ todo |
 | 04-10 | 寄生控制：走线长度、层选择、屏蔽 | `04_parasitics` | ⬜ todo |
 | 04-11 | 模块布局与 TOP Floorplan | `05_floorplan` | ⬜ todo |
@@ -163,8 +166,8 @@
 
 | # | 条目 | 子目录 | 状态 |
 |---|---|---|---|
-| 08-01 | SKILL 基础语法与数据类型 | `01_basics` | ⬜ todo |
-| 08-02 | 版图对象访问：cellView / inst / shape / bBox | `01_basics` | ⬜ todo |
+| 08-01 | **SKILL IDE 快速上手与语法避坑** | `01_basics` | 🟢 verified → [skill_ide_and_core_apis.md](08_SKILL_And_AI_Automation/01_basics/skill_ide_and_core_apis.md) |
+| 08-02 | **高频核实 API 与版图对象访问模板（L0 只读）** | `01_basics` | 🟢 verified → 同上 |
 | 08-03 | 常用脚本：批量改属性、批量对齐检查、坐标导出 | `02_scripts` | ⬜ todo |
 | 08-04 | 批量操作的风险控制（先 dry-run 再执行） | `03_batch_ops` | ⬜ todo |
 | 08-05 | 参数化设计与 PCell 二次开发 | `03_batch_ops` | ⬜ todo |
@@ -182,7 +185,7 @@
 |---|---|---|---|
 | 09-01 | PDK 目录结构与关键文件 | `01_pdk_structure` | ⬜ todo |
 | 09-02 | Layer / Purpose 命名体系 | `02_layer_purpose` | ⬜ todo |
-| 09-03 | Techfile：格点、层定义、规则参数 | `03_techfile` | ⬜ todo |
+| 09-03 | **Techfile 关键构成与 `markNetOptions` 三级覆盖** | `03_techfile` | 🟡 draft → [techfile_and_marknet_config.md](09_PDK_And_Technology/03_techfile/techfile_and_marknet_config.md) |
 | 09-04 | PCell 与 CDF 参数体系 | `04_pcell_cdf` | ⬜ todo |
 | 09-05 | 工艺设计规则的组织方式 | `05_rules` | ⬜ todo |
 | 09-06 | 不同 PDK（180nm vs 二层铝）的差异清单 | `06_porting` | ⬜ todo |

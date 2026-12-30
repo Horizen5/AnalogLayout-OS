@@ -211,4 +211,5 @@ LVS PASS ✅
 - 本库：[05-12 连接与命名体系](../../05_Routing_System/01_basic/connection_vs_naming.md)（连通性 vs 物理 vs 命名）
 - 本库：[07-10 检查项与错误类型全景](../../07_Physical_Verification/01_drc/verification_check_categories.md)｜[07-11 验证工件与易混淆概念](../../07_Physical_Verification/06_calibre_runset/verification_artifacts_and_confusions.md)
 - 本库：[GLOSSARY §F 验证 / §I 混淆对](../../GLOSSARY.md)｜[04 模块说明](../README.md)
+- 官方手册（E3，2026-12-30 核验）：《Virtuoso Layout Suite XL User Guide》（IC6.1.8, pp.635–637 *Connectivity Extraction from Substrate and Well Layers*）明确指出：soft connection 的极化方向为**单向**（from polarization source to soft-connect object），且**“The extractor does not report soft-connect design errors, such as a floating well shape or substrate area... To detect such errors, tools such as Cadence PVS can be used.”**——这直接为纪律 D1（工具未报错 ≠ 无浮空/软连接风险）提供了 IC6.1.8 官方原文依据。
 - 外部：本 PDK 的 LVS rule deck 中 PSUB2/SUBD、SCONNECT、SOFTCHK 相关章节（⚠️ 待补 → Q-079 / Q-080）；公开技术文章与专利 CN116029258（E4，仅作机制说明）

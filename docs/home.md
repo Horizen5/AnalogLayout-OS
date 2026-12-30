@@ -10,6 +10,9 @@ hero:
       text: 浏览知识索引
       link: /catalog
     - theme: alt
+      text: IC618 快捷键速查器
+      link: /01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference
+    - theme: alt
       text: 实战案例库
       link: /CASES
     - theme: alt

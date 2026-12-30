@@ -10,6 +10,9 @@ hero:
       text: Browse Knowledge Index
       link: /en/catalog
     - theme: alt
+      text: IC618 Bindkey Explorer
+      link: /en/01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference
+    - theme: alt
       text: Field Case Library
       link: /en/CASES
     - theme: alt

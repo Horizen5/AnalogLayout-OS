@@ -47,6 +47,10 @@
 
 **PCell 是代码，不是图形。** 它的几何由参数算出，所以会出现 1 DBU 级的取整差异（见 CASE-002）。
 
+## 已建条目
+
+- 🟡 [Technology File 关键构成与 `markNetOptions` 三级覆盖机制](03_techfile/techfile_and_marknet_config.md)
+
 ## 子目录说明
 
 | 目录 | 放什么 |

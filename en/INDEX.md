@@ -27,10 +27,10 @@
 
 | # | Entry | Subdirectory | Status |
 |---|---|---|---|
-| 01-01 | Master table of shortcuts and mouse operations | `01_shortcuts_mouse` | ⬜ todo (pain point see [T-002](12_Learning_Backlog/items/T-002_search_binding.md)) |
+| 01-01 | **Master table of shortcuts & interactive explorer** | `01_shortcuts_mouse` | 🟢 verified → [bk_full_reference.md](01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference.md) |
 | 01-02 | Selection mechanics: point / box / hierarchy selection / selection filters | `02_selection_edit` | ⬜ todo (pain point see [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)) |
 | 01-03 | Differences and misuse of Move / Stretch / Partial Select | `02_selection_edit` | ⬜ todo |
-| 01-03b | `chop` command: wire mode / line mode, cutting multiple wires at once | `02_selection_edit` | ⬜ todo (see [T-001](12_Learning_Backlog/items/T-001_batch_select_and_chop.md)) |
+| 01-03b | **`chop` command: rectangle / line / polygon modes & pitfalls** | `02_selection_edit` | 🟢 verified (closes Q-040) → [chop_line_mode_official.md](01_Virtuoso_Operations/02_selection_edit/chop_line_mode_official.md) |
 | 01-04 | Window and view management, zoom hierarchy, multi-layer editing | `03_window_management` | ⬜ todo |
 | 01-05 | Library / Cell / View three-tier structure and naming | `04_library_cell_view` | ⬜ todo |
 | 01-06 | PCell / CDF / Instance Transform (R0-R270 / MX / MY) | `05_pcell_cdf_instance` | ⬜ todo |
@@ -41,6 +41,8 @@
 | 01-11 | Off-Grid checking and coordinate alignment methods | `07_grid_and_coordinates` | 🟡 draft → Same file §7 |
 | 01-12 | **LSW Layer List: Shift + Left-Click and Boundaries Between Layer Display / Mapping / Definition** | `01_shortcuts_mouse` | 🟡 draft (Shift semantics not reproduced → Q-059) → [lsw_layer_panel_shift_click.md](01_Virtuoso_Operations/01_shortcuts_mouse/lsw_layer_panel_shift_click.md) |
 | 01-13 | **Mark Net Highlighting and Via Layers** (M4 fails to light up / via-adding rules / shape propagation) | `08_connectivity_display` | 🟡 draft (exact meaning of "adding a via" and root cause in this project unconfirmed → Q-085~Q-089) → [mark_net_via_layers.md](01_Virtuoso_Operations/08_connectivity_display/mark_net_via_layers.md) |
+| 01-14 | **VLS L Official FAQ & DRD Editing Essentials** | `01_shortcuts_mouse` | 🟢 verified → [vls_l_faq_and_drd_tips.md](01_Virtuoso_Operations/01_shortcuts_mouse/vls_l_faq_and_drd_tips.md) |
+| 01-15 | **Virtuoso Schematic Editor (VSE) Productivity Shortcuts** | `01_shortcuts_mouse` | 🟢 verified → [schematic_productivity_shortcuts.md](01_Virtuoso_Operations/01_shortcuts_mouse/schematic_productivity_shortcuts.md) |
 
 ---
 
@@ -85,11 +87,12 @@
 | 04-01 | MOS layout: source/drain sharing, AABB, multi-finger, W/L vs. finger conversion | `01_devices` | ⬜ todo |
 | 04-02 | BJT / resistor / capacitor layout essentials and common structures | `01_devices` | ⬜ todo |
 | 04-03 | Trade-offs among Finger / Multiplier / Dummy | `01_devices` | ⬜ todo |
-| 04-04 | **Common Centroid** | `02_matching` | ⬜ todo |
-| 04-05 | **Interdigitation** | `02_matching` | ⬜ todo |
-| 04-06 | Differential pair matching (including routing symmetry) | `02_matching` | ⬜ todo |
-| 04-07 | Current mirror matching | `02_matching` | ⬜ todo |
+| 04-04 | **Common Centroid** | `02_matching` | 🟢 verified → [common_centroid_and_interdigitation.md](04_Layout_Optimization/02_matching/common_centroid_and_interdigitation.md) |
+| 04-05 | **Interdigitation** | `02_matching` | 🟢 verified → Same file |
+| 04-06 | **Differential pair matching (including routing symmetry)** | `02_matching` | 🟢 verified → [differential_pair_and_current_mirror.md](04_Layout_Optimization/02_matching/differential_pair_and_current_mirror.md) |
+| 04-07 | **Current mirror matching** | `02_matching` | 🟢 verified → Same file |
 | 04-08 | Guard Ring / Well Tap / Deep N-well isolation | `03_isolation` | ⬜ todo |
+| 04-08b | **Fluid Guard Ring (FGR) Official FAQ** | `03_isolation` | 🟢 verified → [fluid_guard_ring_faq.md](04_Layout_Optimization/03_isolation/fluid_guard_ring_faq.md) |
 | 04-09 | Device isolation and noise partitioning (analog / digital / RF) | `03_isolation` | ⬜ todo |
 | 04-10 | Parasitic control: routing length, layer selection, shielding | `04_parasitics` | ⬜ todo |
 | 04-11 | Block layout and TOP Floorplan | `05_floorplan` | ⬜ todo |
@@ -163,8 +166,8 @@
 
 | # | Entry | Subdirectory | Status |
 |---|---|---|---|
-| 08-01 | SKILL basic syntax and data types | `01_basics` | ⬜ todo |
-| 08-02 | Layout object access: `cellView` / `inst` / `shape` / `bBox` | `01_basics` | ⬜ todo |
+| 08-01 | **SKILL IDE Quick Start & Pitfalls** | `01_basics` | 🟢 verified → [skill_ide_and_core_apis.md](08_SKILL_And_AI_Automation/01_basics/skill_ide_and_core_apis.md) |
+| 08-02 | **Verified Core APIs & Layout Object Access** | `01_basics` | 🟢 verified → Same file |
 | 08-03 | Common scripts: batch property edit, batch alignment check, coordinate export | `02_scripts` | ⬜ todo |
 | 08-04 | Risk control for batch operations (dry-run before execution) | `03_batch_ops` | ⬜ todo |
 | 08-05 | Parameterized design and PCell customization | `03_batch_ops` | ⬜ todo |
@@ -182,7 +185,7 @@
 |---|---|---|---|
 | 09-01 | PDK directory structure and key files | `01_pdk_structure` | ⬜ todo |
 | 09-02 | Layer / Purpose naming scheme | `02_layer_purpose` | ⬜ todo |
-| 09-03 | Techfile: grids, layer definitions, rule parameters | `03_techfile` | ⬜ todo |
+| 09-03 | **Techfile Essentials & `markNetOptions` Precedence** | `03_techfile` | 🟡 draft → [techfile_and_marknet_config.md](09_PDK_And_Technology/03_techfile/techfile_and_marknet_config.md) |
 | 09-04 | PCell and CDF parameter system | `04_pcell_cdf` | ⬜ todo |
 | 09-05 | Organization of process design rules | `05_rules` | ⬜ todo |
 | 09-06 | Difference checklist across PDKs (180nm vs. two-layer aluminum) | `06_porting` | ⬜ todo |

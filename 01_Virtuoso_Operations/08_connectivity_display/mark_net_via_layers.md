@@ -185,4 +185,8 @@ Mark Net 在同一层内沿形状传播没问题；要**跨层**（M3 → V3 →
 - 本库：[LSW 图层列表](../01_shortcuts_mouse/lsw_layer_panel_shift_click.md)（visible/selectable 与显示状态）
 - 本库：[GLOSSARY.md](../../GLOSSARY.md)（Mark Net / Via Layers / Net Highlight 术语）
 - 本库：[OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md) Q-085 ~ Q-089
+- 本库：[09-03 Techfile 与 markNetOptions 三级覆盖](../../09_PDK_And_Technology/03_techfile/techfile_and_marknet_config.md)
+- 官方手册（E3，2026-12-30 核验）：
+  - 《Virtuoso Layout Suite L User Guide》（IC6.1.8, pp.667–671）：明确 Mark Net **不 highlight 椭圆网络或圆形 Via**（p.669）；依赖 techfile `viaDefs` 播种（p.669）；`markNetOptions` 按「工艺库默认 → 当前工作目录覆盖 → `markNetOptionsFile` 环境变量」三级优先级加载（pp.669–670）；想在某 Via 处停追踪，**官方建议去 `Via Layers` 取消勾选，而非加在 `Stop Layers`**（p.669）。
+  - 《Virtuoso Layout Suite L Frequently Asked Questions》（IC6.1.8, pp.5–7）：`markNetAutoColorCycle=nil` + `markNetThickline=t` 可固定高亮颜色与粗线；IC6.1.6+ 提供 `leMarkNet` / `leSaveMarkNet` / `leUnmarkNet`。
 - 外部：Cadence 官方社区 Cadence Technology Forums（Andrew Beckett 关于 Mark Net / F3 / Via Layers / validVias 的多篇答复）；公开 `marknet.tf` 的 `layerRules(viaLayers(...))` 配置教程（E4，仅作方向参考，非本项目配置）

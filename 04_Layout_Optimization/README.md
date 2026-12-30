@@ -69,6 +69,9 @@
 
 完整清单见 [INDEX.md](../INDEX.md#04_layout_optimization--布局优化)。已建：
 
+- 🟢 [共质心（Common Centroid）与交叉指状排布（Interdigitation）](02_matching/common_centroid_and_interdigitation.md)
+- 🟢 [差分对与电流镜匹配版图实战](02_matching/differential_pair_and_current_mirror.md)
+- 🟢 [Fluid Guard Ring（FGR）官方 FAQ 与避坑指南](03_isolation/fluid_guard_ring_faq.md)
 - 🟡 [电阻 Segment 与 Connection：串并联等效与 dummy 接法](01_devices/resistor_segment_connection.md)
 - 🟡 [MOS 电容的 Nwell 电位隔离](03_isolation/nwell_potential_isolation.md)
 - 🟡 [不同电位的 DIFF：DIFF/OD/Active、Implant、Well、STI 的概念分界](03_isolation/diffusion_potential_isolation.md)

@@ -142,6 +142,8 @@ export default defineConfig({
   markdown: {
     languageAlias: {
       skill: 'lisp',
+      conf: 'ini',
+      csh: 'bash',
     },
   },
 

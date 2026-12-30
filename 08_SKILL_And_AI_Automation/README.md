@@ -33,6 +33,10 @@
 
 > 见 [CASE-001](../cases/CASE-001_mos_instance_grid.md)：批量吸附坐标属于 L2，未确认 PDK 规则前**禁止执行**。
 
+## 已建条目
+
+- 🟢 [SKILL IDE 快速上手与高频核实 API 速查（含 L0 只读检查模板）](01_basics/skill_ide_and_core_apis.md)
+
 ## 子目录说明
 
 | 目录 | 放什么 |

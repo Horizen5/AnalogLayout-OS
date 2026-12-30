@@ -188,4 +188,6 @@
 
 ## 已关闭
 
-（暂无。关闭时格式：`Q-0xx · 结论 · 证据 · 关闭日期`）
+- `Q-040` · **已确认**：Virtuoso IC6.1.8 原生支持 Chop 的 `rectangle` / `line` / `polygon` 三种模式，可一次选中多根线用 line mode 切断；注意不可用于 Pin，且会移除 ROD 属性 · 证据：《Virtuoso Layout Suite L User Guide》IC6.1.8 pp.451–454 & 《Virtuoso Layout Suite SKILL Reference》pp.128–129, 347（详见 [01-03b](01_Virtuoso_Operations/02_selection_edit/chop_line_mode_official.md)） · `2026-12-30`
+- `Q-041` · **已确认**：在 IC6.1.8 官方默认样本与实战 `bk.il` 中，`Layout` 下 `Shift+S` 绑定为 `leHiSearch()`（版图搜索），`Schematics` / `Symbol` 下绑定为 `_schHiSave()`（保存），`Palette` 下为 `pteSaveLayerSet()`（如本机无响应，需查 `.cdsinit` 是否被覆写） · 证据：本地 `leBindKeys.il` / `schBindKeys.il` / `bk.il`（详见 [01-01](01_Virtuoso_Operations/01_shortcuts_mouse/bk_full_reference.md)） · `2026-12-30`
+- `Q-065`（部分核验）· **已确认**：本地《Virtuoso Layout Suite SKILL Reference》IC6.1.8 物理页数确为 **2442 页**；另已独立核实 `leChopShape`（pp.128–129）、`leHiChop`（p.347）、Chop 正文（pp.451–454）、Mark Net（pp.667–671）、Soft Connection（VLS XL UG pp.635–637）等页码；其余早期引文页码按需继续核对 · 证据：本地 Cadence IC6.1.8 官方 PDF 库解析 · `2026-12-30`
